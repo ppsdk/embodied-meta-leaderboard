@@ -1,0 +1,71 @@
+# Embodied AI Meta-Leaderboard
+
+一个可部署到 GitHub Pages 的 VLA / WAM 榜单聚合器。它每天从官方来源获取数据，保存来源和原始指标，并提供一个明确标注为实验性的跨 benchmark 综合视图。
+
+当前适配器：
+
+- CALVIN 官方长时序操作榜
+- RoboTwin 2.0 官方双臂操作榜
+- WorldArena 官方 Hugging Face Space JSON 结果，包括 Perception、Data Engine、Policy Evaluator
+
+## 本地运行
+
+```bash
+python -m venv .venv
+.venv/Scripts/pip install -r requirements.txt
+.venv/Scripts/python scripts/update_data.py
+.venv/Scripts/python scripts/validate_data.py
+python -m http.server 8000 --directory web
+```
+
+打开 `http://localhost:8000`。
+
+如果本机访问 Hugging Face 需要代理，只在当前终端设置环境变量，不要写入仓库：
+
+```powershell
+$env:HF_PROXY = "http://127.0.0.1:你的端口"
+python scripts/update_data.py
+```
+
+脚本也兼容标准的 `HTTPS_PROXY` / `HTTP_PROXY`。`HF_PROXY` 只用于 Hugging Face 数据源。
+
+## GitHub Pages 部署
+
+1. 新建 GitHub 仓库，把本目录内容推送到 `main`。
+2. 在仓库 `Settings → Pages → Build and deployment` 中选择 `GitHub Actions`。
+3. 手动运行一次 `Update official data and deploy Pages` workflow。
+
+GitHub Actions 通常可以直接访问 Hugging Face。如果你的 runner 也需要代理，在仓库 `Settings → Secrets and variables → Actions` 中添加名为 `HF_PROXY` 的 secret；workflow 已经配置为读取它。
+
+定时任务每天 UTC 03:17 执行。适配器解析失败时，生成脚本会返回非零状态，因此不会用空数据覆盖上一份有效快照。
+
+## 综合分规则
+
+1. 在每个官方 benchmark track 内按官方主指标降序排序。
+2. 将名次转成 0–100 的排名百分位。
+3. 同一 canonical model 在其出现过的 track 上取简单平均。
+4. 页面同时展示 benchmark/track 覆盖度和置信标签。
+
+该分数用于检索与导航，不表示不同机器人本体、训练数据和评测协议已经实现严格可比。
+
+## 增加 benchmark
+
+在 `scripts/update_data.py` 中增加一个返回 `(records, source_metadata)` 的适配器，并将其注册到 `build_payload()`。每条记录至少应包含：
+
+```json
+{
+  "benchmark": "stable-id",
+  "benchmark_name": "Display Name",
+  "category": "VLA or WAM",
+  "track": "track-id",
+  "track_label": "Track label",
+  "model": "Official model name",
+  "primary_metric": "Metric name",
+  "primary_value": 0,
+  "primary_unit": "%",
+  "metrics": {},
+  "official_url": "https://official.example/"
+}
+```
+
+模型别名放在 `config/model_aliases.json`，不得通过模糊匹配自动合并名称相近但版本不同的模型。

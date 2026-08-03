@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A provenance-first meta leaderboard for VLA and embodied world/action models.">
+  <title>Embodied AI Meta-Leaderboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav>
+      <a class="brand" href="#">Embodied<span>Rank</span></a>
+      <div class="nav-links">
+        <a href="#leaderboard">榜单</a>
+        <a href="#sources">数据源</a>
+        <a href="#methodology">方法</a>
+      </div>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">VLA · WAM · OFFICIAL DATA</p>
+        <h1>具身智能<br><em>总体榜单</em></h1>
+        <p class="lede">聚合官方 benchmark，保留原始指标、评测协议、覆盖度与更新时间。综合分只是导航工具，不替代各 benchmark 的正式排名。</p>
+      </div>
+      <div class="status-card">
+        <div class="pulse"></div>
+        <p>最近同步</p>
+        <strong id="generated-at">正在读取…</strong>
+        <div class="status-grid">
+          <span><b id="model-count">—</b> 模型</span>
+          <span><b id="source-count">—</b> 官方数据源</span>
+          <span><b id="record-count">—</b> 条评测</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="notice" id="methodology">
+      <span>实验性综合视图</span>
+      <p id="method-warning">不同 embodiment、训练数据与成功判据不能直接等价比较。</p>
+    </section>
+
+    <section id="leaderboard" class="board-section">
+      <div class="section-heading">
+        <div>
+          <p class="kicker">Explore the field</p>
+          <h2>Leaderboard</h2>
+        </div>
+        <div class="controls">
+          <label>视图
+            <select id="view-select">
+              <option value="meta">综合视图</option>
+              <option value="calvin">CALVIN</option>
+              <option value="robotwin2">RoboTwin 2.0</option>
+              <option value="worldarena">WorldArena</option>
+            </select>
+          </label>
+          <label>类别
+            <select id="category-select">
+              <option value="all">全部</option>
+              <option value="VLA">VLA</option>
+              <option value="WAM">WAM</option>
+            </select>
+          </label>
+          <label class="search-label">搜索
+            <input id="search-input" type="search" placeholder="模型名称">
+          </label>
+        </div>
+      </div>
+      <div class="track-filter" id="track-filter"></div>
+      <div class="table-shell">
+        <table>
+          <thead id="table-head"></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+        <div id="empty-state" class="empty" hidden>没有匹配的记录。</div>
+      </div>
+      <p class="table-note" id="table-note"></p>
+    </section>
+
+    <section id="sources" class="sources-section">
+      <div class="section-heading">
+        <div>
+          <p class="kicker">Trace every number</p>
+          <h2>官方数据源</h2>
+        </div>
+      </div>
+      <div id="source-cards" class="source-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>数据归原 benchmark 维护者所有。本站保存来源链接与抓取状态，不接受无法追溯到官方结果的数字。</p>
+    <a href="https://github.com/" rel="noreferrer">GitHub</a>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
