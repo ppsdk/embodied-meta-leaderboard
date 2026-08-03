@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "arxiv-2506.18088v2",
+    "type": "paper-reported",
+    "name": "RoboTwin 2.0 benchmark paper",
+    "category": "VLA",
+    "arxiv_id": "2506.18088",
+    "version": "v2",
+    "year": 2025,
+    "title": "RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation",
+    "url": "https://arxiv.org/abs/2506.18088v2",
+    "pdf_url": "https://arxiv.org/pdf/2506.18088v2",
+    "pdf_sha256": "316AE82A97968E1A2D88540665401645A190D2699D7D8652E8FC0053BA609BDA",
+    "extracted_at": "2026-08-03",
+    "extraction_status": "visually-verified",
+    "notes": "Repository-local transcription of Table 10 average success rates across 50 RoboTwin 2.0 tasks."
+  },
+  "result_groups": [
+    {
+      "benchmark": "robotwin2",
+      "benchmark_name": "RoboTwin 2.0",
+      "location": "Table 10, PDF page 23",
+      "protocol": "Five policies trained under an identical setup and evaluated on 50 RoboTwin 2.0 tasks under Easy (clean) and Hard (randomized) conditions.",
+      "metric": "Average success rate",
+      "unit": "%",
+      "comparability_note": "This frozen paper snapshot is separate from the continuously maintained official online leaderboard.",
+      "tracks": [
+        {"id": "paper_table10_easy", "label": "Paper Table 10 · Easy average"},
+        {"id": "paper_table10_hard", "label": "Paper Table 10 · Hard average"}
+      ],
+      "rows": [
+        {"model": "RDT", "values": [34.5, 13.7]},
+        {"model": "Pi0", "values": [46.4, 16.3]},
+        {"model": "ACT", "values": [29.7, 1.7]},
+        {"model": "DP", "values": [28.0, 0.6]},
+        {"model": "DP3", "values": [55.2, 5.0]}
+      ]
+    }
+  ]
+}

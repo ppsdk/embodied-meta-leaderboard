@@ -25,6 +25,7 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 ALIASES_PATH = ROOT / "config" / "model_aliases.json"
+PAPER_DATA_DIR = ROOT / "data" / "papers"
 DEFAULT_OUTPUT = ROOT / "web" / "data" / "leaderboard.json"
 
 CALVIN_URL = "http://calvin.cs.uni-freiburg.de/"
@@ -105,12 +106,14 @@ def source_metadata(
     url: str,
     records: list[dict[str, Any]],
     notes: str,
+    source_type: str = "official-live",
 ) -> dict[str, Any]:
     tracks = sorted({record["track"] for record in records})
     return {
         "id": source_id,
         "name": name,
         "category": category,
+        "source_type": source_type,
         "official_url": url,
         "status": "ok",
         "records": len(records),
@@ -118,6 +121,96 @@ def source_metadata(
         "fetched_at": utc_now(),
         "notes": notes,
     }
+
+
+def load_paper_sources() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Expand repository-local, visually verified arXiv table transcriptions."""
+    records: list[dict[str, Any]] = []
+    sources: list[dict[str, Any]] = []
+    manifests = sorted(PAPER_DATA_DIR.glob("*.json"))
+    if not manifests:
+        raise SourceError(f"No paper manifests found in {PAPER_DATA_DIR}")
+
+    for path in manifests:
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        if manifest.get("schema_version") != 1:
+            raise SourceError(f"Unsupported paper manifest schema: {path}")
+        source = manifest["source"]
+        if source.get("type") != "paper-reported":
+            raise SourceError(f"Paper manifest has invalid source type: {path}")
+        if source.get("extraction_status") != "visually-verified":
+            raise SourceError(f"Paper manifest is not visually verified: {path}")
+
+        source_records: list[dict[str, Any]] = []
+        for group in manifest.get("result_groups", []):
+            tracks = group["tracks"]
+            for row in group["rows"]:
+                values = row["values"]
+                stderr = row.get("stderr")
+                if len(values) != len(tracks) or (stderr is not None and len(stderr) != len(tracks)):
+                    raise SourceError(f"Paper table width mismatch in {path}: {row['model']}")
+                for index, track in enumerate(tracks):
+                    value = values[index]
+                    if not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+                        raise SourceError(f"Invalid paper value in {path}: {row['model']} / {track['id']}")
+                    metrics: dict[str, Any] = {group["metric"]: value}
+                    if stderr is not None:
+                        metrics["standard_error"] = stderr[index]
+                    record = {
+                        "benchmark": group["benchmark"],
+                        "benchmark_name": group["benchmark_name"],
+                        "category": source["category"],
+                        "track": track["id"],
+                        "track_label": track["label"],
+                        "model": row["model"],
+                        "year": str(source["year"]),
+                        "primary_metric": group["metric"],
+                        "primary_value": value,
+                        "primary_unit": group["unit"],
+                        "metrics": metrics,
+                        "official_url": source["url"],
+                        "source_id": source["id"],
+                        "source_file": path.relative_to(ROOT).as_posix(),
+                        "evidence_type": "paper-reported",
+                        "ranking_scope": f"paper-reported:{source['id']}:{group['location']}:{track['id']}",
+                        "paper": {
+                            "arxiv_id": source["arxiv_id"],
+                            "version": source["version"],
+                            "title": source["title"],
+                            "url": source["url"],
+                            "pdf_url": source["pdf_url"],
+                            "location": group["location"],
+                            "extraction_status": source["extraction_status"],
+                        },
+                        "protocol": group["protocol"],
+                        "comparability_note": group["comparability_note"],
+                    }
+                    source_records.append(record)
+
+        if not source_records:
+            raise SourceError(f"Paper manifest produced no records: {path}")
+        records.extend(source_records)
+        sources.append(
+            {
+                "id": source["id"],
+                "name": source["name"],
+                "category": source["category"],
+                "source_type": "paper-reported",
+                "official_url": source["url"],
+                "status": "verified",
+                "records": len(source_records),
+                "tracks": sorted({record["track"] for record in source_records}),
+                "fetched_at": f"{source['extracted_at']}T00:00:00Z",
+                "notes": source["notes"],
+                "arxiv_id": source["arxiv_id"],
+                "version": source["version"],
+                "title": source["title"],
+                "source_file": path.relative_to(ROOT).as_posix(),
+                "pdf_sha256": source["pdf_sha256"],
+                "extraction_status": source["extraction_status"],
+            }
+        )
+    return records, sources
 
 
 def fetch_calvin(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -369,9 +462,9 @@ def fetch_worldarena(session: requests.Session) -> tuple[list[dict[str, Any]], d
 
 
 def add_ranks(records: list[dict[str, Any]]) -> None:
-    groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    groups: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
     for record in records:
-        groups[(record["benchmark"], record["track"])].append(record)
+        groups[(record["ranking_scope"], record["benchmark"], record["track"])].append(record)
 
     for group_records in groups.values():
         group_records.sort(
@@ -390,12 +483,12 @@ def add_ranks(records: list[dict[str, Any]]) -> None:
 
 
 def deduplicate_records(records: list[dict[str, Any]], aliases: dict[str, str]) -> list[dict[str, Any]]:
-    """Keep the best official submission for duplicate model names in one track."""
-    grouped: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
+    """Keep one model entry within the same evidence and ranking scope."""
+    grouped: dict[tuple[str, str, str, str], list[dict[str, Any]]] = defaultdict(list)
     for record in records:
         canonical = canonical_model(record["model"], aliases)
         record["canonical_model"] = canonical
-        grouped[(record["benchmark"], record["track"], normalize_key(canonical))].append(record)
+        grouped[(record["ranking_scope"], record["benchmark"], record["track"], normalize_key(canonical))].append(record)
 
     output: list[dict[str, Any]] = []
     for duplicates in grouped.values():
@@ -420,6 +513,8 @@ def deduplicate_records(records: list[dict[str, Any]], aliases: dict[str, str]) 
 def build_meta(records: list[dict[str, Any]], aliases: dict[str, str]) -> list[dict[str, Any]]:
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for record in records:
+        if record.get("evidence_type") != "official-live":
+            continue
         canonical = canonical_model(record["model"], aliases)
         record["canonical_model"] = canonical
         grouped[canonical].append(record)
@@ -452,6 +547,28 @@ def build_meta(records: list[dict[str, Any]], aliases: dict[str, str]) -> list[d
     return output
 
 
+def build_benchmark_coverage(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for record in records:
+        grouped[record["benchmark"]].append(record)
+    preferred_order = {name: index for index, name in enumerate(("calvin", "libero", "simpler", "robotwin2", "worldarena"))}
+    coverage = []
+    for benchmark, items in grouped.items():
+        coverage.append(
+            {
+                "id": benchmark,
+                "name": items[0]["benchmark_name"],
+                "categories": sorted({item["category"] for item in items}),
+                "evidence_types": sorted({item["evidence_type"] for item in items}),
+                "records": len(items),
+                "tracks": len({(item["ranking_scope"], item["track"]) for item in items}),
+                "sources": sorted({item["source_id"] for item in items}),
+            }
+        )
+    coverage.sort(key=lambda item: (preferred_order.get(item["id"], 999), item["name"].casefold()))
+    return coverage
+
+
 def build_payload() -> dict[str, Any]:
     session = make_session()
     aliases = load_aliases()
@@ -466,6 +583,13 @@ def build_payload() -> dict[str, Any]:
     ):
         try:
             records, metadata = fetcher(session)
+            for record in records:
+                record.setdefault("evidence_type", "official-live")
+                record.setdefault("source_id", source_id)
+                record.setdefault(
+                    "ranking_scope",
+                    f"official-live:{source_id}:{record['benchmark']}:{record['track']}",
+                )
             all_records.extend(records)
             sources.append(metadata)
         except Exception as exc:
@@ -473,22 +597,44 @@ def build_payload() -> dict[str, Any]:
 
     if not all_records:
         raise SourceError("No source produced usable records")
+    paper_records, paper_sources = load_paper_sources()
+    all_records.extend(paper_records)
+    sources.extend(paper_sources)
     all_records = deduplicate_records(all_records, aliases)
+    displayed_by_source: dict[str, int] = defaultdict(int)
+    for record in all_records:
+        displayed_by_source[record["source_id"]] += 1
+    for source in sources:
+        displayed = displayed_by_source[source["id"]]
+        if source["records"] != displayed:
+            source["raw_records"] = source["records"]
+            source["records"] = displayed
     add_ranks(all_records)
-    all_records.sort(key=lambda item: (item["benchmark"], item["track"], item["rank"]))
+    all_records.sort(
+        key=lambda item: (
+            item["benchmark"],
+            item["evidence_type"],
+            item["ranking_scope"],
+            item["track"],
+            item["rank"],
+        )
+    )
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_at": utc_now(),
         "methodology": {
             "label": "Experimental cross-benchmark view",
             "normalization": "每个官方 benchmark track 内按主指标转为 0–100 的排名百分位。",
-            "aggregation": "综合分是规范化模型名出现过的各 track 分数的简单平均。",
-            "warning": "不同 embodiment、训练数据与评测协议不能直接等价比较；请同时查看覆盖度和官方原始指标。",
+            "aggregation": "综合分只使用 official-live 数据，是规范化模型名出现过的各官方 track 分数的简单平均。",
+            "warning": "official-live 与 paper-reported 是两个证据层。论文结果只在同一论文、同一协议、同一 track 内排名，不与在线榜单或其他协议强行混排。",
+            "meta_evidence_type": "official-live",
+            "meta_source_count": sum(1 for source in sources if source["source_type"] == "official-live"),
         },
         "sources": sources,
         "failures": failures,
         "records": all_records,
         "meta_leaderboard": build_meta(all_records, aliases),
+        "benchmarks": build_benchmark_coverage(all_records),
     }
 
 

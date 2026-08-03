@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "arxiv-2405.05941v1",
+    "type": "paper-reported",
+    "name": "SIMPLER benchmark paper",
+    "category": "VLA",
+    "arxiv_id": "2405.05941",
+    "version": "v1",
+    "year": 2024,
+    "title": "Evaluating Real-World Robot Manipulation Policies in Simulation",
+    "url": "https://arxiv.org/abs/2405.05941v1",
+    "pdf_url": "https://arxiv.org/pdf/2405.05941v1",
+    "pdf_sha256": "6A9481F3C0FC43FA6736E5F5FC8DDB72EBF05AAD7DBD0FF31721E4D6BFFEC9E5",
+    "extracted_at": "2026-08-03",
+    "extraction_status": "visually-verified",
+    "notes": "Repository-local transcription of SIMPLER paper Tables IV and V. Only simulated-evaluation success rates are included."
+  },
+  "result_groups": [
+    {
+      "benchmark": "simpler",
+      "benchmark_name": "SIMPLER",
+      "location": "Table IV, PDF page 19",
+      "protocol": "Google Robot, SIMPLER Variant Aggregation evaluation in SAPIEN.",
+      "metric": "Success rate",
+      "unit": "0-1",
+      "comparability_note": "These are SIMPLER Variant Aggregation results. Keep separate from Visual Matching, real-robot evaluation, and WidowX results.",
+      "tracks": [
+        {"id": "google_variant_pick_coke_can", "label": "Google Robot · Variant Aggregation · Pick Coke Can average"},
+        {"id": "google_variant_move_near", "label": "Google Robot · Variant Aggregation · Move Near average"},
+        {"id": "google_variant_drawer", "label": "Google Robot · Variant Aggregation · Open/Close Drawer average"},
+        {"id": "google_variant_open_top_drawer", "label": "Google Robot · Variant Aggregation · Open Top Drawer & Place Apple"}
+      ],
+      "rows": [
+        {"model": "RT-1 (Converged)", "values": [0.898, 0.500, 0.323, 0.026]},
+        {"model": "RT-1 (15%)", "values": [0.813, 0.446, 0.267, 0.021]},
+        {"model": "RT-1-X", "values": [0.490, 0.323, 0.294, 0.101]},
+        {"model": "RT-2-X", "values": [0.823, 0.792, 0.353, 0.206]},
+        {"model": "Octo-Base", "values": [0.006, 0.031, 0.011, 0.000]},
+        {"model": "RT-1 (Begin)", "values": [0.022, 0.040, 0.069, 0.000]}
+      ]
+    },
+    {
+      "benchmark": "simpler",
+      "benchmark_name": "SIMPLER",
+      "location": "Table IV, PDF page 19",
+      "protocol": "Google Robot, SIMPLER Visual Matching evaluation in SAPIEN.",
+      "metric": "Success rate",
+      "unit": "0-1",
+      "comparability_note": "These are SIMPLER Visual Matching results. Keep separate from Variant Aggregation, real-robot evaluation, and WidowX results.",
+      "tracks": [
+        {"id": "google_visual_pick_coke_can", "label": "Google Robot · Visual Matching · Pick Coke Can average"},
+        {"id": "google_visual_move_near", "label": "Google Robot · Visual Matching · Move Near average"},
+        {"id": "google_visual_drawer", "label": "Google Robot · Visual Matching · Open/Close Drawer average"},
+        {"id": "google_visual_open_top_drawer", "label": "Google Robot · Visual Matching · Open Top Drawer & Place Apple"}
+      ],
+      "rows": [
+        {"model": "RT-1 (Converged)", "values": [0.857, 0.442, 0.730, 0.065]},
+        {"model": "RT-1 (15%)", "values": [0.710, 0.354, 0.565, 0.130]},
+        {"model": "RT-1-X", "values": [0.567, 0.317, 0.597, 0.213]},
+        {"model": "RT-2-X", "values": [0.787, 0.779, 0.250, 0.037]},
+        {"model": "Octo-Base", "values": [0.170, 0.042, 0.227, 0.000]},
+        {"model": "RT-1 (Begin)", "values": [0.027, 0.050, 0.139, 0.000]}
+      ]
+    },
+    {
+      "benchmark": "simpler",
+      "benchmark_name": "SIMPLER",
+      "location": "Table V, PDF page 19",
+      "protocol": "WidowX + Bridge, SIMPLER Visual Matching evaluation in SAPIEN; final task success only.",
+      "metric": "Success rate",
+      "unit": "0-1",
+      "comparability_note": "Final success is used, not the partial grasp metric. Compare only within the same task.",
+      "tracks": [
+        {"id": "widowx_spoon_success", "label": "WidowX · Put Spoon on Towel · Success"},
+        {"id": "widowx_carrot_success", "label": "WidowX · Put Carrot on Plate · Success"},
+        {"id": "widowx_stack_success", "label": "WidowX · Stack Green Block · Success"},
+        {"id": "widowx_eggplant_success", "label": "WidowX · Put Eggplant in Basket · Success"}
+      ],
+      "rows": [
+        {"model": "RT-1-X", "values": [0.000, 0.042, 0.000, 0.000]},
+        {"model": "Octo-Base", "values": [0.125, 0.083, 0.000, 0.431]},
+        {"model": "Octo-Small", "values": [0.472, 0.097, 0.042, 0.569]}
+      ]
+    }
+  ]
+}

@@ -32,6 +32,21 @@ class CoreTests(unittest.TestCase):
         right = {"generated_at": "two", "sources": [{"id": "x", "fetched_at": "two"}], "records": [1]}
         self.assertEqual(module.semantic_snapshot(left), module.semantic_snapshot(right))
 
+    def test_local_paper_manifests(self):
+        records, sources = module.load_paper_sources()
+        self.assertEqual(len(sources), 3)
+        self.assertGreaterEqual(len(records), 80)
+        self.assertEqual({record["benchmark"] for record in records}, {"libero", "simpler", "robotwin2"})
+        self.assertTrue(all(record["evidence_type"] == "paper-reported" for record in records))
+
+    def test_paper_and_live_ranking_scopes_are_separate(self):
+        records = [
+            {"benchmark": "x", "track": "same", "model": "A", "primary_value": 1, "ranking_scope": "live"},
+            {"benchmark": "x", "track": "same", "model": "B", "primary_value": 2, "ranking_scope": "paper"},
+        ]
+        module.add_ranks(records)
+        self.assertEqual([record["rank"] for record in records], [1, 1])
+
 
 if __name__ == "__main__":
     unittest.main()

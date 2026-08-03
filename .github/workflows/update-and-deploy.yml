@@ -1,4 +1,4 @@
-name: Update official data and deploy Pages
+name: Update leaderboard data and deploy Pages
 
 on:
   workflow_dispatch:
@@ -26,7 +26,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Fetch official leaderboards
+      - name: Fetch official leaderboards and merge local paper data
         env:
           HF_PROXY: ${{ secrets.HF_PROXY }}
         run: python scripts/update_data.py --output web/data/leaderboard.json
@@ -41,7 +41,7 @@ jobs:
           git config user.name "embodied-rank-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add web/data/leaderboard.json
-          git commit -m "data: refresh official leaderboard snapshot"
+          git commit -m "data: refresh leaderboard snapshot"
           git push
 
   deploy:

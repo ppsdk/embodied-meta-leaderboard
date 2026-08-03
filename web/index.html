@@ -19,9 +19,9 @@
     </nav>
     <div class="hero-grid">
       <div>
-        <p class="eyebrow">VLA · WAM · OFFICIAL DATA</p>
+        <p class="eyebrow">VLA · WAM · OFFICIAL + ARXIV DATA</p>
         <h1>具身智能<br><em>总体榜单</em></h1>
-        <p class="lede">聚合官方 benchmark，保留原始指标、评测协议、覆盖度与更新时间。综合分只是导航工具，不替代各 benchmark 的正式排名。</p>
+        <p class="lede">聚合官方在线榜单与经过表格核验的 arXiv 论文结果，保留原始指标、评测协议、表格位置、覆盖度与更新时间。综合分只使用官方在线数据。</p>
       </div>
       <div class="status-card">
         <div class="pulse"></div>
@@ -29,11 +29,18 @@
         <strong id="generated-at">正在读取…</strong>
         <div class="status-grid">
           <span><b id="model-count">—</b> 模型</span>
-          <span><b id="source-count">—</b> 官方数据源</span>
+          <span><b id="source-count">—</b> 数据源</span>
           <span><b id="record-count">—</b> 条评测</span>
         </div>
       </div>
     </div>
+    <section class="coverage-strip" aria-labelledby="coverage-title">
+      <div>
+        <p class="eyebrow" id="coverage-title">当前覆盖的 benchmark</p>
+        <strong>CALVIN、LIBERO、SIMPLER、RoboTwin 2.0、WorldArena</strong>
+      </div>
+      <div id="benchmark-coverage" class="coverage-badges" aria-live="polite"></div>
+    </section>
   </header>
 
   <main>
@@ -53,8 +60,17 @@
             <select id="view-select">
               <option value="meta">综合视图</option>
               <option value="calvin">CALVIN</option>
+              <option value="libero">LIBERO</option>
+              <option value="simpler">SIMPLER</option>
               <option value="robotwin2">RoboTwin 2.0</option>
               <option value="worldarena">WorldArena</option>
+            </select>
+          </label>
+          <label>证据层
+            <select id="evidence-select">
+              <option value="all">全部</option>
+              <option value="official-live">官方在线</option>
+              <option value="paper-reported">论文报告</option>
             </select>
           </label>
           <label>类别
@@ -84,7 +100,7 @@
       <div class="section-heading">
         <div>
           <p class="kicker">Trace every number</p>
-          <h2>官方数据源</h2>
+          <h2>数据源与证据</h2>
         </div>
       </div>
       <div id="source-cards" class="source-grid"></div>

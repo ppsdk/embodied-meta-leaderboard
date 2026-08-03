@@ -1,12 +1,27 @@
 # Embodied AI Meta-Leaderboard
 
-一个可部署到 GitHub Pages 的 VLA / WAM 榜单聚合器。它每天从官方来源获取数据，保存来源和原始指标，并提供一个明确标注为实验性的跨 benchmark 综合视图。
+一个可部署到 GitHub Pages 的 VLA / WAM 榜单聚合器。它每天从官方在线来源获取数据，同时合并仓库内经过人工表格核验的 arXiv 论文结果，并提供一个明确标注为实验性的跨 benchmark 综合视图。
 
-当前适配器：
+网页顶部明确列出当前覆盖的五个 benchmark：**CALVIN、LIBERO、SIMPLER、RoboTwin 2.0、WorldArena**。
+
+数据分成两个证据层：
+
+- `official-live`：CALVIN、RoboTwin 2.0、WorldArena 的维护者在线榜单。
+- `paper-reported`：LIBERO、SIMPLER、RoboTwin 2.0 官方 benchmark 论文中经过 PDF 页面和表格视觉核验的数值。
+
+当前在线适配器：
 
 - CALVIN 官方长时序操作榜
 - RoboTwin 2.0 官方双臂操作榜
 - WorldArena 官方 Hugging Face Space JSON 结果，包括 Perception、Data Engine、Policy Evaluator
+
+当前本地 arXiv 数据源：
+
+- `data/papers/libero.json`：arXiv:2306.03310v2，Table 2
+- `data/papers/simpler.json`：arXiv:2405.05941v1，Tables IV/V
+- `data/papers/robotwin.json`：arXiv:2506.18088v2，Table 10
+
+每个论文源保存 arXiv ID、版本、稳定链接、PDF SHA-256、表格位置、评测协议、指标单位、抽取状态和可比性说明。论文记录只在同一论文、同一协议、同一 track 内排名。
 
 ## 本地运行
 
@@ -37,16 +52,16 @@ python scripts/update_data.py
 
 GitHub Actions 通常可以直接访问 Hugging Face。如果你的 runner 也需要代理，在仓库 `Settings → Secrets and variables → Actions` 中添加名为 `HF_PROXY` 的 secret；workflow 已经配置为读取它。
 
-定时任务每天 UTC 03:17 执行。适配器解析失败时，生成脚本会返回非零状态，因此不会用空数据覆盖上一份有效快照。
+定时任务每天 UTC 03:17 执行。在线适配器解析失败时，生成脚本会返回非零状态，因此不会用空数据覆盖上一份有效快照。arXiv 表格转录是版本固定、人工核验的数据；新增论文或论文版本变化后，需要更新对应本地 JSON 并重新核验表格。
 
 ## 综合分规则
 
-1. 在每个官方 benchmark track 内按官方主指标降序排序。
+1. 在每个 `official-live` benchmark track 内按官方主指标降序排序。
 2. 将名次转成 0–100 的排名百分位。
 3. 同一 canonical model 在其出现过的 track 上取简单平均。
 4. 页面同时展示 benchmark/track 覆盖度和置信标签。
 
-该分数用于检索与导航，不表示不同机器人本体、训练数据和评测协议已经实现严格可比。
+论文记录不进入综合分。该分数用于检索与导航，不表示不同机器人本体、训练数据和评测协议已经实现严格可比。
 
 ## 增加 benchmark
 

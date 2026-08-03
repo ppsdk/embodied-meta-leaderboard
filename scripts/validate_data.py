@@ -14,16 +14,28 @@ def main() -> int:
     parser.add_argument("path", nargs="?", type=Path, default=ROOT / "web" / "data" / "leaderboard.json")
     args = parser.parse_args()
     data = json.loads(args.path.read_text(encoding="utf-8"))
-    assert data["schema_version"] == 1
-    assert len(data["sources"]) >= 3, "expected all three official sources"
+    assert data["schema_version"] == 2
+    assert len(data["sources"]) >= 6, "expected official and paper sources"
     assert not data["failures"], f"source failures: {data['failures']}"
-    assert len(data["records"]) >= 30
+    assert len(data["records"]) >= 100
+    benchmark_ids = {item["id"] for item in data["benchmarks"]}
+    assert {"calvin", "libero", "simpler", "robotwin2", "worldarena"} <= benchmark_ids
+    source_types = {source["source_type"] for source in data["sources"]}
+    assert source_types == {"official-live", "paper-reported"}
     keys = set()
     for record in data["records"]:
         assert 0 <= record["normalized_score"] <= 100
         assert record["rank"] >= 1
         assert record["official_url"].startswith("http")
-        key = (record["benchmark"], record["track"], record["model"])
+        assert record["evidence_type"] in source_types
+        assert record["ranking_scope"]
+        if record["evidence_type"] == "paper-reported":
+            assert record["paper"]["arxiv_id"]
+            assert record["paper"]["location"]
+            assert record["paper"]["extraction_status"] == "visually-verified"
+            assert record["protocol"]
+            assert record["comparability_note"]
+        key = (record["ranking_scope"], record["benchmark"], record["track"], record["model"])
         assert key not in keys, f"duplicate record: {key}"
         keys.add(key)
     print(f"validated {len(data['records'])} records and {len(data['meta_leaderboard'])} canonical models")
