@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "arxiv-2603.14523v1",
+    "type": "paper-reported",
+    "name": "VLA-Thinker modern LIBERO snapshot",
+    "category": "VLA",
+    "arxiv_id": "2603.14523",
+    "version": "v1",
+    "year": 2026,
+    "title": "VLA-Thinker: Boosting Vision-Language-Action Models through Thinking-with-Image Reasoning",
+    "url": "https://arxiv.org/abs/2603.14523v1",
+    "pdf_url": "https://arxiv.org/pdf/2603.14523v1",
+    "pdf_sha256": "80150156BA1252231878F30BC557EB6EC01BD94B89290486E4E7B82ED20B705C",
+    "extracted_at": "2026-08-03",
+    "extraction_status": "visually-verified",
+    "notes": "A 2026 comparison snapshot covering classic and recent VLA models. Baseline values are transcribed from Table 2 and are not independently re-audited against every original paper."
+  },
+  "result_groups": [
+    {
+      "benchmark": "libero",
+      "benchmark_name": "LIBERO",
+      "location": "Table 2, PDF page 6",
+      "protocol": "Success rate over 50 randomized initial conditions per task, averaged within each LIBERO suite and across all four suites.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "Use as a modern paper-level comparison snapshot. Input modalities and training recipes still differ across models.",
+      "tracks": [
+        {"id": "modern_vla_spatial", "label": "VLA-Thinker Table 2 · Spatial"},
+        {"id": "modern_vla_object", "label": "VLA-Thinker Table 2 · Object"},
+        {"id": "modern_vla_goal", "label": "VLA-Thinker Table 2 · Goal"},
+        {"id": "modern_vla_long", "label": "VLA-Thinker Table 2 · Long"},
+        {"id": "modern_vla_average", "label": "VLA-Thinker Table 2 · Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "FlowVLA", "values": [93.2, 95.0, 91.6, 72.6, 88.1]},
+        {"model": "UnifiedVLA", "values": [95.4, 98.8, 93.6, 94.0, 95.5]},
+        {"model": "OpenVLA", "values": [84.7, 88.4, 79.2, 53.7, 76.5]},
+        {"model": "UniVLA", "values": [96.5, 96.8, 95.6, 92.0, 95.2]},
+        {"model": "CoT-VLA", "values": [87.5, 91.6, 87.6, 69.0, 81.1]},
+        {"model": "WorldVLA", "values": [87.6, 96.2, 83.4, 60.0, 81.8]},
+        {"model": "TraceVLA", "values": [84.6, 85.2, 75.1, 54.1, 74.8]},
+        {"model": "MolmoAct", "values": [87.0, 95.4, 87.6, 77.2, 86.6]},
+        {"model": "ThinkAct", "values": [88.3, 91.4, 87.1, 70.9, 84.4]},
+        {"model": "PD-VLA", "values": [95.5, 96.7, 94.9, 91.7, 94.7]},
+        {"model": "4D-VLA", "values": [88.9, 95.2, 90.9, 79.1, 88.6]},
+        {"model": "SpatialVLA", "values": [88.2, 89.9, 78.6, 55.5, 78.1]},
+        {"model": "π0", "values": [96.8, 98.8, 95.8, 85.2, 94.2]},
+        {"model": "π0-FAST", "values": [96.4, 96.8, 88.6, 60.2, 85.5]},
+        {"model": "NORA", "values": [92.2, 95.4, 89.4, 74.6, 87.9]},
+        {"model": "SmolVLA", "values": [93.0, 94.0, 91.0, 77.0, 88.8]},
+        {"model": "GR00T N1", "values": [94.4, 97.6, 93.0, 90.6, 93.9]},
+        {"model": "VLA-OS", "values": [87.0, 96.5, 92.7, 66.0, 85.6]},
+        {"model": "Diffusion Policy", "category": "Policy", "values": [78.3, 92.5, 68.3, 50.5, 72.4]},
+        {"model": "OpenVLA-OFT (public single-view)", "values": [91.6, 95.3, 90.6, 86.5, 91.0]},
+        {"model": "VLA-Thinker", "values": [98.7, 99.0, 95.2, 96.9, 97.5], "is_proposed_method": true}
+      ]
+    }
+  ]
+}

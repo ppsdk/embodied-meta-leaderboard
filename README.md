@@ -7,7 +7,7 @@
 数据分成两个证据层：
 
 - `official-live`：CALVIN、RoboTwin 2.0、WorldArena 的维护者在线榜单。
-- `paper-reported`：LIBERO、SIMPLER、RoboTwin 2.0 官方 benchmark 论文中经过 PDF 页面和表格视觉核验的数值。
+- `paper-reported`：LIBERO、SIMPLER、RoboTwin 2.0 的 benchmark 论文和近期方法论文中，经过 PDF 页面和表格视觉核验的数值。
 
 当前在线适配器：
 
@@ -20,8 +20,11 @@
 - `data/papers/libero.json`：arXiv:2306.03310v2，Table 2
 - `data/papers/simpler.json`：arXiv:2405.05941v1，Tables IV/V
 - `data/papers/robotwin.json`：arXiv:2506.18088v2，Table 10
+- `data/papers/openvla_oft.json`：arXiv:2502.19645v2，Table I；包含 OpenVLA、π0、π0 + FAST、OpenVLA-OFT 等
+- `data/papers/fast_wam.json`：arXiv:2603.16666v2，Tables 1/2；包含 π0/π0.5、LingBot-VA、Motus、Fast-WAM 等
+- `data/papers/vla_thinker.json`：arXiv:2603.14523v1，Table 2；包含 OpenVLA、π0-FAST、SmolVLA、GR00T N1、VLA-Thinker 等现代 VLA 快照
 
-每个论文源保存 arXiv ID、版本、稳定链接、PDF SHA-256、表格位置、评测协议、指标单位、抽取状态和可比性说明。论文记录只在同一论文、同一协议、同一 track 内排名。
+每个论文源保存 arXiv ID、版本、稳定链接、PDF SHA-256、表格位置、评测协议、指标单位、抽取状态和可比性说明。论文记录只在同一论文、同一协议、同一 track 内排名，页面按年份倒序展示论文快照。现代比较表中的 baseline 行是对该表的忠实转录；除非来源清单另有说明，不代表本站已逐一回溯并重新核验每个 baseline 的原始论文。
 
 ## 本地运行
 
@@ -56,9 +59,9 @@ GitHub Actions 通常可以直接访问 Hugging Face。如果你的 runner 也�
 
 ## 综合分规则
 
-1. 在每个 `official-live` benchmark track 内按官方主指标降序排序。
-2. 将名次转成 0–100 的排名百分位。
-3. 同一 canonical model 在其出现过的 track 上取简单平均。
+1. 每条记录先按原始指标的自然量程映射为透明的 `score_100`：成功率百分比和原生 0–100 分数直接使用，0–1 指标乘 100，CALVIN 平均完成长度除以 5 后乘 100。
+2. 每个同来源、同协议、同 track 的层内名次继续保留；排名百分位仅作为辅助字段，不参与综合分。
+3. 同一 canonical model 在其出现过的 `official-live` track 上，对 `score_100` 取简单平均。
 4. 页面同时展示 benchmark/track 覆盖度和置信标签。
 
 论文记录不进入综合分。该分数用于检索与导航，不表示不同机器人本体、训练数据和评测协议已经实现严格可比。
@@ -71,7 +74,7 @@ GitHub Actions 通常可以直接访问 Hugging Face。如果你的 runner 也�
 {
   "benchmark": "stable-id",
   "benchmark_name": "Display Name",
-  "category": "VLA or WAM",
+  "category": "VLA, WAM or Policy",
   "track": "track-id",
   "track_label": "Track label",
   "model": "Official model name",

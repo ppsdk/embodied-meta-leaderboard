@@ -34,18 +34,31 @@ class CoreTests(unittest.TestCase):
 
     def test_local_paper_manifests(self):
         records, sources = module.load_paper_sources()
-        self.assertEqual(len(sources), 3)
-        self.assertGreaterEqual(len(records), 80)
+        self.assertEqual(len(sources), 6)
+        self.assertGreaterEqual(len(records), 250)
         self.assertEqual({record["benchmark"] for record in records}, {"libero", "simpler", "robotwin2"})
         self.assertTrue(all(record["evidence_type"] == "paper-reported" for record in records))
+        models = {record["model"] for record in records}
+        for model in {"OpenVLA", "π0", "π0.5", "π0-FAST", "Fast-WAM", "LingBot-VA", "Motus", "SmolVLA", "GR00T N1", "VLA-Thinker"}:
+            self.assertIn(model, models)
+        self.assertTrue(any(record["model"] == "Fast-WAM" and record["category"] == "WAM" for record in records))
+        self.assertTrue(any(record.get("is_summary") for record in records))
 
     def test_paper_and_live_ranking_scopes_are_separate(self):
         records = [
-            {"benchmark": "x", "track": "same", "model": "A", "primary_value": 1, "ranking_scope": "live"},
-            {"benchmark": "x", "track": "same", "model": "B", "primary_value": 2, "ranking_scope": "paper"},
+            {"benchmark": "x", "track": "same", "model": "A", "primary_value": 1, "primary_unit": "%", "ranking_scope": "live"},
+            {"benchmark": "x", "track": "same", "model": "B", "primary_value": 2, "primary_unit": "%", "ranking_scope": "paper"},
         ]
         module.add_ranks(records)
         self.assertEqual([record["rank"] for record in records], [1, 1])
+
+    def test_score_mapping(self):
+        score, _ = module.score_record({"benchmark": "libero", "primary_value": 0.75, "primary_unit": "0-1", "primary_metric": "AUC"})
+        self.assertEqual(score, 75.0)
+        score, _ = module.score_record({"benchmark": "calvin", "primary_value": 4.5, "primary_unit": "steps", "primary_metric": "Average length"})
+        self.assertEqual(score, 90.0)
+        with self.assertRaises(module.SourceError):
+            module.score_record({"benchmark": "libero", "primary_value": 101, "primary_unit": "%", "primary_metric": "Success rate"})
 
 
 if __name__ == "__main__":

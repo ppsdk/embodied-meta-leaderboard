@@ -49,6 +49,20 @@
       <p id="method-warning">不同 embodiment、训练数据与成功判据不能直接等价比较。</p>
     </section>
 
+    <section class="score-guide" aria-labelledby="score-title">
+      <div>
+        <p class="kicker">Transparent scoring</p>
+        <h2 id="score-title">统一指标分 <small>0–100</small></h2>
+        <p>它表示原始指标在自身自然量程中的完成度，不再使用名次百分位冒充“归一化表现”。论文排名仍严格限制在同一表格和协议内。</p>
+      </div>
+      <div class="score-formulas">
+        <span><b>成功率 %</b>原值直接使用</span>
+        <span><b>AUC / 成功率 0–1</b>原值 × 100</span>
+        <span><b>CALVIN 0–5</b>平均长度 ÷ 5 × 100</span>
+        <span><b>WorldArena 0–100</b>原生分直接使用</span>
+      </div>
+    </section>
+
     <section id="leaderboard" class="board-section">
       <div class="section-heading">
         <div>
@@ -73,11 +87,17 @@
               <option value="paper-reported">论文报告</option>
             </select>
           </label>
+          <label>来源 / 快照
+            <select id="source-select">
+              <option value="all">全部来源</option>
+            </select>
+          </label>
           <label>类别
             <select id="category-select">
               <option value="all">全部</option>
               <option value="VLA">VLA</option>
               <option value="WAM">WAM</option>
+              <option value="Policy">Policy baseline</option>
             </select>
           </label>
           <label class="search-label">搜索

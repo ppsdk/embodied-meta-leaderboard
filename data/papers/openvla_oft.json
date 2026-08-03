@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "arxiv-2502.19645v2",
+    "type": "paper-reported",
+    "name": "OpenVLA-OFT",
+    "category": "VLA",
+    "arxiv_id": "2502.19645",
+    "version": "v2",
+    "year": 2025,
+    "title": "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success",
+    "url": "https://arxiv.org/abs/2502.19645v2",
+    "pdf_url": "https://arxiv.org/pdf/2502.19645v2",
+    "pdf_sha256": "B860AA1206B6CFB0CE8BE177F961379DD6A133D52CC74AC346636E0F4952A596",
+    "extracted_at": "2026-08-03",
+    "extraction_status": "visually-verified",
+    "notes": "Visually verified LIBERO Table I. Protocol blocks remain separate because camera inputs and dataset filtering differ."
+  },
+  "result_groups": [
+    {
+      "benchmark": "libero",
+      "benchmark_name": "LIBERO",
+      "location": "Table I, PDF page 6, single-view filtered-data block",
+      "protocol": "Third-person image plus language; modified training data with unsuccessful demonstrations filtered; 500 trials per suite for OpenVLA variants.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "Compare within this single-view filtered-data block. Baseline rows are reported by the OpenVLA-OFT paper and may originate from prior papers.",
+      "tracks": [
+        {"id": "oft_single_spatial", "label": "OpenVLA-OFT Table I · Single-view · Spatial"},
+        {"id": "oft_single_object", "label": "OpenVLA-OFT Table I · Single-view · Object"},
+        {"id": "oft_single_goal", "label": "OpenVLA-OFT Table I · Single-view · Goal"},
+        {"id": "oft_single_long", "label": "OpenVLA-OFT Table I · Single-view · Long"},
+        {"id": "oft_single_average", "label": "OpenVLA-OFT Table I · Single-view · Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "Diffusion Policy (scratch)", "category": "Policy", "values": [78.3, 92.5, 68.3, 50.5, 72.4]},
+        {"model": "Octo (fine-tuned)", "values": [78.9, 85.7, 84.6, 51.1, 75.1]},
+        {"model": "DiT Policy (fine-tuned)", "category": "Policy", "values": [84.2, 96.3, 85.4, 63.8, 82.4]},
+        {"model": "OpenVLA (fine-tuned)", "values": [84.7, 88.4, 79.2, 53.7, 76.5]},
+        {"model": "OpenVLA + PD&AC", "values": [91.3, 92.7, 90.5, 86.5, 90.2]},
+        {"model": "OpenVLA + PD&AC, Cont-Diffusion", "values": [96.9, 98.1, 95.5, 91.1, 95.4]},
+        {"model": "OpenVLA-OFT (single-view)", "values": [96.2, 98.3, 96.2, 90.7, 95.3], "is_proposed_method": true}
+      ]
+    },
+    {
+      "benchmark": "libero",
+      "benchmark_name": "LIBERO",
+      "location": "Table I, PDF page 6, wrist/proprio filtered-data block",
+      "protocol": "Third-person image, wrist camera, optional proprioception and language; modified training data with unsuccessful demonstrations filtered.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "Compare within this multi-input filtered-data block; it is not equivalent to the single-view block above.",
+      "tracks": [
+        {"id": "oft_multi_spatial", "label": "OpenVLA-OFT Table I · Multi-input · Spatial"},
+        {"id": "oft_multi_object", "label": "OpenVLA-OFT Table I · Multi-input · Object"},
+        {"id": "oft_multi_goal", "label": "OpenVLA-OFT Table I · Multi-input · Goal"},
+        {"id": "oft_multi_long", "label": "OpenVLA-OFT Table I · Multi-input · Long"},
+        {"id": "oft_multi_average", "label": "OpenVLA-OFT Table I · Multi-input · Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "π0 + FAST (fine-tuned)", "values": [96.4, 96.8, 88.6, 60.2, 85.5]},
+        {"model": "π0 (fine-tuned)", "values": [96.8, 98.8, 95.8, 85.2, 94.2]},
+        {"model": "OpenVLA-OFT (multi-input)", "values": [97.6, 98.4, 97.9, 94.5, 97.1], "is_proposed_method": true}
+      ]
+    }
+  ]
+}

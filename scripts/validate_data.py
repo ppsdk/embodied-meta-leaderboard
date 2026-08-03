@@ -14,17 +14,20 @@ def main() -> int:
     parser.add_argument("path", nargs="?", type=Path, default=ROOT / "web" / "data" / "leaderboard.json")
     args = parser.parse_args()
     data = json.loads(args.path.read_text(encoding="utf-8"))
-    assert data["schema_version"] == 2
-    assert len(data["sources"]) >= 6, "expected official and paper sources"
+    assert data["schema_version"] == 3
+    assert len(data["sources"]) >= 9, "expected official and expanded paper sources"
     assert not data["failures"], f"source failures: {data['failures']}"
     assert len(data["records"]) >= 100
     benchmark_ids = {item["id"] for item in data["benchmarks"]}
     assert {"calvin", "libero", "simpler", "robotwin2", "worldarena"} <= benchmark_ids
     source_types = {source["source_type"] for source in data["sources"]}
     assert source_types == {"official-live", "paper-reported"}
+    assert all(source.get("year") for source in data["sources"] if source["source_type"] == "paper-reported")
     keys = set()
     for record in data["records"]:
-        assert 0 <= record["normalized_score"] <= 100
+        assert 0 <= record["score_100"] <= 100
+        assert 0 <= record["rank_percentile"] <= 100
+        assert record["score_formula"]
         assert record["rank"] >= 1
         assert record["official_url"].startswith("http")
         assert record["evidence_type"] in source_types

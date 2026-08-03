@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "arxiv-2603.16666v2",
+    "type": "paper-reported",
+    "name": "Fast-WAM",
+    "category": "WAM",
+    "arxiv_id": "2603.16666",
+    "version": "v2",
+    "year": 2026,
+    "title": "Fast-WAM: Do World Action Models Need Test-time Future Imagination?",
+    "url": "https://arxiv.org/abs/2603.16666v2",
+    "pdf_url": "https://arxiv.org/pdf/2603.16666v2",
+    "pdf_sha256": "4EEA24883DCC4D8A5C0F760870F501BAABB07DB4EB65E5FD6C3B4B500601BE8D",
+    "extracted_at": "2026-08-03",
+    "extraction_status": "visually-verified",
+    "notes": "Visually verified 2026 WAM comparison tables on LIBERO and RoboTwin 2.0. VLA and WAM model families are labeled per row."
+  },
+  "result_groups": [
+    {
+      "benchmark": "libero",
+      "benchmark_name": "LIBERO",
+      "location": "Table 2, PDF page 8",
+      "protocol": "Standard four-suite LIBERO training; 500 demonstrations per suite; all models trained for 20k steps; suite success rates and macro average.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "This is the Fast-WAM paper comparison snapshot. Embodied-pretrained and non-pretrained methods are explicitly distinguished.",
+      "tracks": [
+        {"id": "fastwam_libero_spatial", "label": "Fast-WAM Table 2 · Spatial"},
+        {"id": "fastwam_libero_object", "label": "Fast-WAM Table 2 · Object"},
+        {"id": "fastwam_libero_goal", "label": "Fast-WAM Table 2 · Goal"},
+        {"id": "fastwam_libero_long", "label": "Fast-WAM Table 2 · Long"},
+        {"id": "fastwam_libero_average", "label": "Fast-WAM Table 2 · Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "OpenVLA", "category": "VLA", "embodied_pretraining": true, "values": [84.7, 88.4, 79.2, 53.7, 76.5]},
+        {"model": "π0", "category": "VLA", "embodied_pretraining": true, "values": [96.8, 98.8, 95.8, 85.2, 94.1]},
+        {"model": "π0.5", "category": "VLA", "embodied_pretraining": true, "values": [98.8, 98.2, 98.0, 92.4, 96.9]},
+        {"model": "LingBot-VA", "category": "WAM", "embodied_pretraining": true, "values": [98.5, 99.6, 97.2, 98.5, 98.5]},
+        {"model": "Motus", "category": "WAM", "embodied_pretraining": true, "values": [96.8, 99.8, 96.6, 97.6, 97.7]},
+        {"model": "Fast-WAM", "category": "WAM", "embodied_pretraining": false, "values": [98.2, 100.0, 97.0, 95.2, 97.6], "is_proposed_method": true}
+      ]
+    },
+    {
+      "benchmark": "robotwin2",
+      "benchmark_name": "RoboTwin 2.0",
+      "location": "Table 1, PDF page 7",
+      "protocol": "RoboTwin 2.0 clean and randomized settings; average success rate across evaluated tasks; Fast-WAM-family models trained for 30k steps.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "This paper protocol reports much higher scores than the earlier RoboTwin 2.0 benchmark-paper Table 10; keep the two snapshots separate.",
+      "tracks": [
+        {"id": "fastwam_robotwin_clean", "label": "Fast-WAM Table 1 · Clean"},
+        {"id": "fastwam_robotwin_randomized", "label": "Fast-WAM Table 1 · Randomized"},
+        {"id": "fastwam_robotwin_average", "label": "Fast-WAM Table 1 · Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "π0", "category": "VLA", "embodied_pretraining": true, "values": [65.92, 58.40, 62.2]},
+        {"model": "π0.5", "category": "VLA", "embodied_pretraining": true, "values": [82.74, 76.76, 79.8]},
+        {"model": "Motus", "category": "WAM", "embodied_pretraining": true, "values": [88.66, 87.02, 87.8]},
+        {"model": "Motus from WAN2.2", "category": "WAM", "embodied_pretraining": false, "values": [77.56, 77.00, 77.3]},
+        {"model": "LingBot-VA", "category": "WAM", "embodied_pretraining": true, "values": [92.90, 91.50, 92.2]},
+        {"model": "Fast-WAM", "category": "WAM", "embodied_pretraining": false, "values": [91.88, 91.78, 91.8], "is_proposed_method": true}
+      ]
+    }
+  ]
+}

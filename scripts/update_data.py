@@ -159,9 +159,10 @@ def load_paper_sources() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
                     record = {
                         "benchmark": group["benchmark"],
                         "benchmark_name": group["benchmark_name"],
-                        "category": source["category"],
+                        "category": row.get("category", source["category"]),
                         "track": track["id"],
                         "track_label": track["label"],
+                        "is_summary": bool(track.get("summary", False)),
                         "model": row["model"],
                         "year": str(source["year"]),
                         "primary_metric": group["metric"],
@@ -174,6 +175,7 @@ def load_paper_sources() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
                         "evidence_type": "paper-reported",
                         "ranking_scope": f"paper-reported:{source['id']}:{group['location']}:{track['id']}",
                         "paper": {
+                            "source_name": source["name"],
                             "arxiv_id": source["arxiv_id"],
                             "version": source["version"],
                             "title": source["title"],
@@ -185,6 +187,9 @@ def load_paper_sources() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
                         "protocol": group["protocol"],
                         "comparability_note": group["comparability_note"],
                     }
+                    for optional_field in ("embodied_pretraining", "is_proposed_method"):
+                        if optional_field in row:
+                            record[optional_field] = row[optional_field]
                     source_records.append(record)
 
         if not source_records:
@@ -204,6 +209,7 @@ def load_paper_sources() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
                 "notes": source["notes"],
                 "arxiv_id": source["arxiv_id"],
                 "version": source["version"],
+                "year": str(source["year"]),
                 "title": source["title"],
                 "source_file": path.relative_to(ROOT).as_posix(),
                 "pdf_sha256": source["pdf_sha256"],
@@ -461,9 +467,41 @@ def fetch_worldarena(session: requests.Session) -> tuple[list[dict[str, Any]], d
     return records, meta
 
 
+def score_record(record: dict[str, Any]) -> tuple[float, str]:
+    """Map heterogeneous primary metrics to a transparent 0-100 metric scale."""
+    value = float(record["primary_value"])
+    unit = clean_text(record["primary_unit"]).casefold()
+    if unit == "%":
+        if not 0 <= value <= 100:
+            raise SourceError(f"Percentage outside 0–100: {value}")
+        score = value
+        formula = "原始百分比直接映射到 0–100"
+    elif unit == "0-1":
+        if not 0 <= value <= 1:
+            raise SourceError(f"0–1 metric outside range: {value}")
+        score = value * 100
+        formula = "0–1 指标 × 100"
+    elif unit == "score / 100":
+        if not 0 <= value <= 100:
+            raise SourceError(f"0–100 score outside range: {value}")
+        score = value
+        formula = "原生 0–100 分数直接使用"
+    elif unit == "steps" and record["benchmark"] == "calvin":
+        if not 0 <= value <= 5:
+            raise SourceError(f"CALVIN average length outside 0–5: {value}")
+        score = value / 5 * 100
+        formula = "CALVIN 平均完成长度 ÷ 5 × 100"
+    else:
+        raise SourceError(
+            f"No 0-100 score mapping for {record['benchmark']} / {record['primary_metric']} / {record['primary_unit']}"
+        )
+    return round(score, 4), formula
+
+
 def add_ranks(records: list[dict[str, Any]]) -> None:
     groups: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
     for record in records:
+        record["score_100"], record["score_formula"] = score_record(record)
         groups[(record["ranking_scope"], record["benchmark"], record["track"])].append(record)
 
     for group_records in groups.values():
@@ -479,7 +517,7 @@ def add_ranks(records: list[dict[str, Any]]) -> None:
         for index, record in enumerate(group_records, start=1):
             record["rank"] = index
             record["track_size"] = count
-            record["normalized_score"] = round(100.0 if count == 1 else (count - index) / (count - 1) * 100, 2)
+            record["rank_percentile"] = round(100.0 if count == 1 else (count - index) / (count - 1) * 100, 2)
 
 
 def deduplicate_records(records: list[dict[str, Any]], aliases: dict[str, str]) -> list[dict[str, Any]]:
@@ -524,7 +562,7 @@ def build_meta(records: list[dict[str, Any]], aliases: dict[str, str]) -> list[d
         track_scores: dict[str, float] = {}
         for record in model_records:
             key = f'{record["benchmark"]}:{record["track"]}'
-            track_scores[key] = max(track_scores.get(key, 0.0), record["normalized_score"])
+            track_scores[key] = max(track_scores.get(key, 0.0), record["score_100"])
         score = round(statistics.fmean(track_scores.values()), 2)
         benchmarks = sorted({record["benchmark"] for record in model_records})
         categories = sorted({record["category"] for record in model_records})
@@ -620,15 +658,17 @@ def build_payload() -> dict[str, Any]:
         )
     )
     return {
-        "schema_version": 2,
+        "schema_version": 3,
         "generated_at": utc_now(),
         "methodology": {
             "label": "Experimental cross-benchmark view",
-            "normalization": "每个官方 benchmark track 内按主指标转为 0–100 的排名百分位。",
-            "aggregation": "综合分只使用 official-live 数据，是规范化模型名出现过的各官方 track 分数的简单平均。",
+            "normalization": "统一指标分使用可审计的 0–100 线性映射：百分比和原生 0–100 分直接使用，0–1 指标乘 100，CALVIN 平均完成长度除以 5 后乘 100。",
+            "aggregation": "综合分只使用 official-live 数据，是模型在各官方 track 的统一指标分的简单平均；名次百分位仅作为辅助字段，不参与综合分。",
             "warning": "official-live 与 paper-reported 是两个证据层。论文结果只在同一论文、同一协议、同一 track 内排名，不与在线榜单或其他协议强行混排。",
             "meta_evidence_type": "official-live",
             "meta_source_count": sum(1 for source in sources if source["source_type"] == "official-live"),
+            "score_name": "统一指标分",
+            "score_range": "0–100",
         },
         "sources": sources,
         "failures": failures,
