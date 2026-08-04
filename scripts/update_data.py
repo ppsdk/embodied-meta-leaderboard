@@ -30,6 +30,7 @@ DEFAULT_OUTPUT = ROOT / "web" / "data" / "leaderboard.json"
 
 CALVIN_URL = "http://calvin.cs.uni-freiburg.de/"
 ROBOTWIN_URL = "https://robotwin-platform.github.io/leaderboard"
+ROBOMME_URL = "https://robomme.github.io/leaderboard.html"
 WORLD_ARENA_SPACE = "WorldArena/WorldArena"
 WORLD_ARENA_URL = "https://worldarena-worldarena.hf.space/"
 HF_BASE = f"https://huggingface.co/spaces/{WORLD_ARENA_SPACE}"
@@ -191,7 +192,7 @@ def load_paper_sources() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
                         "protocol": group["protocol"],
                         "comparability_note": group["comparability_note"],
                     }
-                    for optional_field in ("embodied_pretraining", "is_proposed_method"):
+                    for optional_field in ("embodied_pretraining", "is_proposed_method", "exclude_from_ranking"):
                         if optional_field in row:
                             record[optional_field] = row[optional_field]
                     source_records.append(record)
@@ -346,6 +347,111 @@ def fetch_robotwin(session: requests.Session) -> tuple[list[dict[str, Any]], dic
         ROBOTWIN_URL,
         records,
         "Official bimanual manipulation results; Hard average is used as the primary value.",
+    )
+    return records, meta
+
+
+def parse_robomme_results(html: str) -> dict[str, Any]:
+    """Decode the official leaderboard's inline JSON object without executing JavaScript."""
+    marker = "var RESULTS ="
+    start = html.find(marker)
+    if start < 0:
+        raise SourceError("RoboMME RESULTS object not found")
+    source = html[start + len(marker):].lstrip()
+    try:
+        payload, _ = json.JSONDecoder().raw_decode(source)
+    except json.JSONDecodeError as exc:
+        raise SourceError(f"RoboMME RESULTS object is invalid JSON: {exc}") from exc
+    if not isinstance(payload.get("task_suites"), dict) or not isinstance(payload.get("models"), list):
+        raise SourceError("RoboMME RESULTS object is missing task suites or models")
+    return payload
+
+
+def robomme_records(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    suite_specs = [
+        ("counting", "Counting", "Temporal Memory"),
+        ("permanence", "Permanence", "Spatial Memory"),
+        ("reference", "Reference", "Object Memory"),
+        ("imitation", "Imitation", "Procedural Memory"),
+    ]
+    task_suites = payload["task_suites"]
+    records: list[dict[str, Any]] = []
+
+    for model in payload["models"]:
+        name = clean_text(str(model.get("name", "")))
+        tasks = model.get("tasks")
+        if not name or not isinstance(tasks, dict):
+            continue
+        suite_scores: dict[str, float] = {}
+        suite_metrics: dict[str, dict[str, float]] = {}
+        for track, suite_name, _ in suite_specs:
+            task_names = task_suites.get(suite_name)
+            if not isinstance(task_names, list) or not task_names:
+                raise SourceError(f"RoboMME suite is missing tasks: {suite_name}")
+            values: list[float] = []
+            metrics: dict[str, float] = {}
+            for task_name in task_names:
+                value = tasks.get(task_name)
+                if not isinstance(value, (int, float)) or not math.isfinite(float(value)) or not 0 <= float(value) <= 1:
+                    raise SourceError(f"Invalid RoboMME value: {name} / {task_name}")
+                values.append(float(value))
+                metrics[str(task_name)] = float(value)
+            suite_scores[track] = statistics.fmean(values)
+            metrics["suite_average"] = suite_scores[track]
+            suite_metrics[track] = metrics
+
+        overall = statistics.fmean(suite_scores.values())
+        excluded = bool(model.get("baseline", False))
+        common = {
+            "benchmark": "robomme",
+            "benchmark_name": "RoboMME",
+            "category": "Policy",
+            "model": name,
+            "year": "2026",
+            "organization": clean_text(str(model.get("organization", ""))),
+            "memory_type": clean_text(str(model.get("memory", ""))),
+            "primary_metric": "Success rate",
+            "primary_unit": "0-1",
+            "official_url": ROBOMME_URL,
+            "exclude_from_ranking": excluded,
+        }
+        records.append(
+            {
+                **common,
+                "track": "overall",
+                "track_label": "Overall",
+                "primary_value": round(overall, 6),
+                "metrics": {
+                    "overall_average": round(overall, 6),
+                    **{f"{track}_average": round(value, 6) for track, value in suite_scores.items()},
+                },
+            }
+        )
+        for track, suite_name, memory_label in suite_specs:
+            records.append(
+                {
+                    **common,
+                    "track": track,
+                    "track_label": f"{suite_name} · {memory_label}",
+                    "primary_value": round(suite_scores[track], 6),
+                    "metrics": suite_metrics[track],
+                }
+            )
+    return records
+
+
+def fetch_robomme(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    response = request(session, ROBOMME_URL)
+    records = robomme_records(parse_robomme_results(response.text))
+    if len(records) < 100:
+        raise SourceError(f"RoboMME parser returned only {len(records)} records")
+    meta = source_metadata(
+        "robomme",
+        "RoboMME official leaderboard",
+        "Policy",
+        ROBOMME_URL,
+        records,
+        "Official memory-augmented manipulation leaderboard: 16 tasks, four cognitive memory suites, and 800 test episodes (50 per task).",
     )
     return records, meta
 
@@ -594,7 +700,7 @@ def build_benchmark_coverage(records: list[dict[str, Any]]) -> list[dict[str, An
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for record in records:
         grouped[record["benchmark"]].append(record)
-    preferred_order = {name: index for index, name in enumerate(("calvin", "libero", "simpler", "robotwin2", "worldarena"))}
+    preferred_order = {name: index for index, name in enumerate(("calvin", "libero", "simpler", "robomme", "rmbench", "robotwin2", "worldarena"))}
     coverage = []
     for benchmark, items in grouped.items():
         coverage.append(
@@ -622,6 +728,7 @@ def build_payload() -> dict[str, Any]:
     for source_id, fetcher in (
         ("calvin", fetch_calvin),
         ("robotwin2", fetch_robotwin),
+        ("robomme", fetch_robomme),
         ("worldarena", fetch_worldarena),
     ):
         try:

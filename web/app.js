@@ -85,6 +85,27 @@ const TRACK_SPECS = {
     ["survey_simpler_widowx", "Survey · WidowX"],
     ["survey_simpler_other", "Survey · Other"],
   ],
+  robomme: [
+    ["overall", "Overall"],
+    ["counting", "Counting · Temporal"],
+    ["permanence", "Permanence · Spatial"],
+    ["reference", "Reference · Object"],
+    ["imitation", "Imitation · Procedural"],
+  ],
+  rmbench: [
+    ["observe_pick_up", "Observe & Pick"],
+    ["rearrange_blocks", "Rearrange"],
+    ["put_back_block", "Put Back"],
+    ["swap_blocks", "Swap Blocks"],
+    ["swap_t", "Swap T"],
+    ["m1_average", "M(1) Avg"],
+    ["battery_try", "Battery Try"],
+    ["blocks_ranking_try", "Ranking Try"],
+    ["cover_blocks", "Cover Blocks"],
+    ["press_button", "Press Button"],
+    ["mn_average", "M(n) Avg"],
+    ["total_average", "Total Avg"],
+  ],
   robotwin2: [
     ["clean", "Clean / Easy"],
     ["randomized", "Randomized / Hard"],
@@ -127,13 +148,23 @@ function wideRows(benchmark) {
     groups.get(key).tracks[trackKey] = item;
   });
   return [...groups.values()].sort((a, b) => {
-    const scoreA = a.tracks.average?.score_100 ?? Object.values(a.tracks).reduce((sum, item) => sum + item.score_100, 0) / Object.keys(a.tracks).length;
-    const scoreB = b.tracks.average?.score_100 ?? Object.values(b.tracks).reduce((sum, item) => sum + item.score_100, 0) / Object.keys(b.tracks).length;
+    const excludedA = Boolean(a.base.exclude_from_ranking);
+    const excludedB = Boolean(b.base.exclude_from_ranking);
+    if (excludedA !== excludedB) return excludedA ? -1 : 1;
+    const scoreA = groupRankingScore(a);
+    const scoreB = groupRankingScore(b);
     return scoreB - scoreA
       || Number(b.base.year || 0) - Number(a.base.year || 0)
       || String(b.base.source_id).localeCompare(String(a.base.source_id), "zh-CN")
       || String(a.base.model).localeCompare(String(b.base.model), "zh-CN");
   });
+}
+
+function groupRankingScore(group) {
+  return group.tracks.overall?.score_100
+    ?? group.tracks.total_average?.score_100
+    ?? group.tracks.average?.score_100
+    ?? Object.values(group.tracks).reduce((sum, item) => sum + item.score_100, 0) / Object.keys(group.tracks).length;
 }
 
 function renderBenchmarkRecords() {
@@ -148,15 +179,20 @@ function renderBenchmarkRecords() {
   $("#table-head").innerHTML = `<tr><th>排名</th><th>模型</th><th>年份</th><th>类型</th><th>来源 / 指标</th>${specs.map(([, label]) => `<th class="track-heading">${escapeHtml(label)}</th>`).join("")}</tr>`;
   let previousScore = null;
   let previousRank = 0;
-  $("#table-body").innerHTML = rows.map((group, index) => {
+  let rankedPosition = 0;
+  $("#table-body").innerHTML = rows.map(group => {
     const item = group.base;
     const source = sourceMap.get(item.source_id);
     const sourceName = item.paper?.source_name || source?.name || item.source_id;
     const availableTracks = Object.values(group.tracks);
-    const rankingScore = group.tracks.average?.score_100 ?? availableTracks.reduce((sum, track) => sum + track.score_100, 0) / availableTracks.length;
-    const rank = previousScore !== null && Math.abs(rankingScore - previousScore) < 1e-9 ? previousRank : index + 1;
-    previousScore = rankingScore;
-    previousRank = rank;
+    const rankingScore = groupRankingScore(group);
+    let rank = "—";
+    if (!item.exclude_from_ranking) {
+      rankedPosition += 1;
+      rank = previousScore !== null && Math.abs(rankingScore - previousScore) < 1e-9 ? previousRank : rankedPosition;
+      previousScore = rankingScore;
+      previousRank = rank;
+    }
     const sourceDetail = `${sourceEvidenceLabel(source)} · ${item.primary_metric} · ${item.primary_unit} · ${availableTracks.length}/${specs.length} tracks`;
     return `<tr>
       <td class="rank">${rank}</td>

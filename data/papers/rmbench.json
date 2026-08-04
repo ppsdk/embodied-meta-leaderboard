@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "arxiv-2603.01229v3",
+    "type": "paper-reported",
+    "name": "RMBench",
+    "category": "Policy",
+    "arxiv_id": "2603.01229",
+    "version": "v3",
+    "year": 2026,
+    "title": "RMBench: Memory-Dependent Robotic Manipulation Benchmark with Insights into Policy Design",
+    "url": "https://arxiv.org/abs/2603.01229v3",
+    "pdf_url": "https://arxiv.org/pdf/2603.01229v3",
+    "pdf_sha256": "31C6F701575CB3C834514E08067A1BC66A68693C7A28CD59D24DDD46F6ED4EA2",
+    "extracted_at": "2026-08-04",
+    "extraction_status": "visually-verified",
+    "notes": "Visually verified RMBench v3 Table 1 in the arXiv HTML. The benchmark contains nine dual-arm memory-dependent manipulation tasks at M(1) and M(n) task-memory-complexity levels."
+  },
+  "result_groups": [
+    {
+      "benchmark": "rmbench",
+      "benchmark_name": "RMBench",
+      "location": "Table 1, arXiv HTML",
+      "protocol": "Nine RoboTwin 2.0-based memory-dependent manipulation tasks. Five policies are each trained with 50 synthesized demonstrations and evaluated over 100 rollouts per task.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "RMBench paper-native snapshot. M(1) tasks require one memory item, while M(n) tasks require maintaining or updating multiple memory items over the trajectory.",
+      "tracks": [
+        {"id": "observe_pick_up", "label": "M(1) · Observe and Pick Up"},
+        {"id": "rearrange_blocks", "label": "M(1) · Rearrange Blocks"},
+        {"id": "put_back_block", "label": "M(1) · Put Back Block"},
+        {"id": "swap_blocks", "label": "M(1) · Swap Blocks"},
+        {"id": "swap_t", "label": "M(1) · Swap T"},
+        {"id": "m1_average", "label": "M(1) · Average", "summary": true},
+        {"id": "battery_try", "label": "M(n) · Battery Try"},
+        {"id": "blocks_ranking_try", "label": "M(n) · Blocks Ranking Try"},
+        {"id": "cover_blocks", "label": "M(n) · Cover Blocks"},
+        {"id": "press_button", "label": "M(n) · Press Button"},
+        {"id": "mn_average", "label": "M(n) · Average", "summary": true},
+        {"id": "total_average", "label": "Total Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "DP", "category": "Policy", "values": [1.0, 0.0, 0.0, 11.0, 20.0, 6.4, 10.0, 10.0, 0.0, 0.0, 5.0, 5.8]},
+        {"model": "ACT", "category": "Policy", "values": [1.0, 29.0, 0.0, 2.0, 2.0, 6.8, 19.0, 0.0, 0.0, 0.0, 4.8, 5.9]},
+        {"model": "π0.5", "category": "VLA", "values": [9.0, 13.0, 11.0, 24.0, 15.0, 14.4, 16.0, 6.0, 0.0, 0.0, 5.5, 10.4]},
+        {"model": "X-VLA", "category": "VLA", "values": [9.0, 13.0, 18.0, 16.0, 3.0, 11.8, 26.0, 1.0, 2.0, 0.0, 7.3, 9.8]},
+        {"model": "Mem-0", "category": "Policy", "values": [4.0, 89.0, 90.0, 67.0, 14.0, 52.8, 28.0, 18.0, 68.0, 0.0, 28.5, 42.0], "is_proposed_method": true}
+      ]
+    }
+  ]
+}

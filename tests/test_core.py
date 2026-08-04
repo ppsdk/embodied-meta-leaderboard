@@ -34,9 +34,9 @@ class CoreTests(unittest.TestCase):
 
     def test_local_paper_manifests(self):
         records, sources = module.load_paper_sources()
-        self.assertEqual(len(sources), 15)
-        self.assertGreaterEqual(len(records), 850)
-        self.assertEqual({record["benchmark"] for record in records}, {"calvin", "libero", "simpler", "robotwin2", "pi07_xembodiment"})
+        self.assertEqual(len(sources), 16)
+        self.assertGreaterEqual(len(records), 900)
+        self.assertEqual({record["benchmark"] for record in records}, {"calvin", "libero", "simpler", "rmbench", "robotwin2", "pi07_xembodiment"})
         self.assertTrue(all(record["evidence_type"] == "paper-reported" for record in records))
         models = {record["model"] for record in records}
         for model in {"OpenVLA", "π0", "π0.5", "π0.7", "π0-FAST", "Fast-WAM", "LingBot-VA", "LingBot-VA 2.0", "Motus", "ST-WAM", "DSWAM", "OA-WAM", "Light-WAM", "HiMem-WAM", "SmolVLA", "GR00T N1", "VLA-Thinker"}:
@@ -46,6 +46,31 @@ class CoreTests(unittest.TestCase):
         self.assertTrue(any(record["model"] == "π0.7" and record["benchmark"] == "pi07_xembodiment" for record in records))
         self.assertTrue(any(source.get("reporting_role") == "secondary-survey" for source in sources))
         self.assertTrue(any(record.get("is_summary") for record in records))
+        self.assertIn("Mem-0", models)
+
+    def test_robomme_parser_and_suite_aggregation(self):
+        html = '''<script>var RESULTS = {
+          "task_suites": {
+            "Counting": ["count"],
+            "Permanence": ["stay"],
+            "Reference": ["refer"],
+            "Imitation": ["imitate"]
+          },
+          "models": [{
+            "name": "Example",
+            "organization": "Lab",
+            "memory": "External",
+            "baseline": false,
+            "tasks": {"count": 0.2, "stay": 0.4, "refer": 0.6, "imitate": 0.8}
+          }]
+        };</script>'''
+        payload = module.parse_robomme_results(html)
+        records = module.robomme_records(payload)
+        self.assertEqual(len(records), 5)
+        by_track = {record["track"]: record for record in records}
+        self.assertAlmostEqual(by_track["overall"]["primary_value"], 0.5)
+        self.assertAlmostEqual(by_track["counting"]["primary_value"], 0.2)
+        self.assertFalse(by_track["overall"]["exclude_from_ranking"])
 
     def test_paper_and_live_ranking_scopes_are_separate(self):
         records = [

@@ -2,16 +2,17 @@
 
 一个可部署到 GitHub Pages 的 VLA / WAM benchmark 榜单聚合器。它每天从官方在线来源获取数据，同时合并仓库内经过人工表格核验的 arXiv 论文结果。
 
-网页顶部明确列出当前覆盖的六个 benchmark：**CALVIN、LIBERO、SIMPLER、RoboTwin 2.0、WorldArena、π0.7 Cross-Embodiment**。
+网页顶部明确列出当前覆盖的八个 benchmark：**CALVIN、LIBERO、SIMPLER、RoboMME、RMBench、RoboTwin 2.0、WorldArena、π0.7 Cross-Embodiment**。
 
 数据分成两个证据层：
 
-- `official-live`：CALVIN、RoboTwin 2.0、WorldArena 的维护者在线榜单。
-- `paper-reported`：LIBERO、SIMPLER、RoboTwin 2.0 与 π0.7 论文原生 cross-embodiment 评测中，经过 PDF 页面和表格/正文视觉核验的数值。
+- `official-live`：CALVIN、RoboMME、RoboTwin 2.0、WorldArena 的维护者在线榜单。
+- `paper-reported`：LIBERO、SIMPLER、RMBench、RoboTwin 2.0 与 π0.7 论文原生 cross-embodiment 评测中，经过 PDF 页面和表格/正文视觉核验的数值。
 
 当前在线适配器：
 
 - CALVIN 官方长时序操作榜
+- RoboMME 官方长期记忆操作榜：16 个任务、Counting / Permanence / Reference / Imitation 四个 memory suite；每日同步官方总分和 suite 分数，任务级原始分数保留在记录中
 - RoboTwin 2.0 官方双臂操作榜
 - WorldArena 官方 Hugging Face Space JSON 结果，包括 Perception、Data Engine、Policy Evaluator
 
@@ -31,6 +32,7 @@
 - `data/papers/light_wam.json`：arXiv:2606.08242v1，LIBERO/RoboTwin Tables 1/2；包含 Light-WAM、Fast-WAM、LingBot-VA、π0/π0.5 等
 - `data/papers/himem_wam.json`：arXiv:2606.10363v1，LIBERO Table 2；包含 HiMem-WAM、WorldVLA、AtomVLA、NORA-1.5、π0 等
 - `data/papers/pi07.json`：arXiv:2604.15483v2，论文原生 zero-shot cross-embodiment shirt-folding 结果；π0.7 与 expert teleoperators
+- `data/papers/rmbench.json`：arXiv:2603.01229v3，Table 1；九个 RoboTwin 2.0 长期记忆任务，包含 M(1)、M(n) 与 Total Average，比较 DP、ACT、π0.5、X-VLA、Mem-0
 - `data/papers/world_model_survey.json`：arXiv:2605.00080v1，综述 Tables 5/6；作为二手快照补充 LIBERO、RoboTwin、CALVIN、SIMPLER 方法覆盖
 
 每个论文源保存 arXiv ID、版本、稳定链接、PDF SHA-256、表格位置、评测协议、指标单位、抽取状态和可比性说明。现代比较表中的 baseline 行是对该表的忠实转录；除非来源清单另有说明，不代表本站已逐一回溯并重新核验每个 baseline 的原始论文。
@@ -80,7 +82,7 @@ GitHub Actions 通常可以直接访问 Hugging Face。如果你的 runner 也�
 
 ## 页面排名规则
 
-每个 benchmark 独立排名。页面按每行已有 track 的平均表现降序排列，不按数据来源拆分排名；来源只在表格中标注。原始数值和单位保持不变，缺失 track 显示为 `—`。
+每个 benchmark 独立排名，不按数据来源拆分排名；来源只在表格中标注。RoboMME 优先按官方 Overall 排名，RMBench 优先按论文 Total Average 排名，其余 benchmark 优先采用已报告 Average，没有汇总列时才计算现有 track 均值。Human、Oracle 或 expert 参考线显示为 `—`，不占正式模型名次。原始数值和单位保持不变，缺失 track 显示为 `—`。
 
 ## 增加 benchmark
 
