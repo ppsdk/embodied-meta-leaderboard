@@ -86,10 +86,8 @@ const TRACK_SPECS = {
     ["survey_simpler_other", "Survey · Other"],
   ],
   robotwin2: [
-    ["easy", "Easy"],
-    ["hard", "Hard"],
-    ["clean", "Clean"],
-    ["randomized", "Randomized"],
+    ["clean", "Clean / Easy"],
+    ["randomized", "Randomized / Hard"],
     ["average", "Average"],
   ],
   worldarena: [
@@ -109,7 +107,9 @@ function wideTrackKey(benchmark, record) {
     for (const key of ["spatial", "object", "goal", "long", "average"]) if (label.includes(key)) return key;
   }
   if (benchmark === "robotwin2") {
-    for (const key of ["randomized", "average", "clean", "easy", "hard"]) if (id.includes(key) || label.includes(key)) return key;
+    if (id.includes("average") || label.includes("average")) return "average";
+    if (id.includes("randomized") || label.includes("randomized") || id.includes("hard") || label.includes("hard")) return "randomized";
+    if (id.includes("clean") || label.includes("clean") || id.includes("easy") || label.includes("easy")) return "clean";
   }
   return id;
 }

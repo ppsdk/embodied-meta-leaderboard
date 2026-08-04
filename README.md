@@ -45,6 +45,8 @@
 
 所有 benchmark 页面统一采用宽表：每个“模型 × 来源快照”一行，该 benchmark 的全部 track 横向展示。为保持页面简洁，榜单不展示 Embodied Pretraining 和完整协议文本；协议细节保留在本地论文清单、官方页面和 arXiv 来源中。
 
+RoboTwin 2.0 页面将论文中的同义设置合并展示：`Easy = Clean`，`Hard = Randomized`。页面统一显示为 `Clean / Easy` 与 `Randomized / Hard`，来源快照仍保留论文原始 track 名称。
+
 ## 本地运行
 
 ```bash
