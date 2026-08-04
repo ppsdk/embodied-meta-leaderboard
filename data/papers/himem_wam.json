@@ -14,7 +14,7 @@
     "pdf_sha256": "6422558341CFED04571A74C7EE5BD001E013498D267DE563D17B78EAE0D5F86E",
     "extracted_at": "2026-08-04",
     "extraction_status": "visually-verified",
-    "notes": "Visually verified HiMem-WAM v1 Table 2 on LIBERO. The comparison includes recent VLA, world-model, and WAM baselines."
+    "notes": "Visually verified HiMem-WAM v1 Tables 1 and 2 in the arXiv HTML/PDF. The source contributes complete nine-task RMBench results and a modern LIBERO comparison."
   },
   "result_groups": [
     {
@@ -42,6 +42,32 @@
         {"model": "Fast-WAM", "category": "WAM", "values": [98.2, 100.0, 97.0, 95.2, 97.6]},
         {"model": "HiMem-WAM w/o Stage II", "category": "WAM", "values": [96.0, 99.6, 97.1, 93.8, 96.6]},
         {"model": "HiMem-WAM", "category": "WAM", "values": [98.2, 99.8, 98.4, 94.5, 97.7], "is_proposed_method": true}
+      ]
+    },
+    {
+      "benchmark": "rmbench",
+      "benchmark_name": "RMBench",
+      "location": "Table 1, arXiv HTML",
+      "protocol": "All nine RMBench tasks with 100 evaluation rollouts per task, reported as success rate across the M(1) and M(n) suites.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "Complete nine-task HiMem-WAM paper result. The paper does not claim training-matched comparison against all re-reported baselines.",
+      "tracks": [
+        {"id": "observe_pick_up", "label": "M(1) · Observe and Pick Up"},
+        {"id": "rearrange_blocks", "label": "M(1) · Rearrange Blocks"},
+        {"id": "put_back_block", "label": "M(1) · Put Back Block"},
+        {"id": "swap_blocks", "label": "M(1) · Swap Blocks"},
+        {"id": "swap_t", "label": "M(1) · Swap T"},
+        {"id": "m1_average", "label": "M(1) · Average", "summary": true},
+        {"id": "battery_try", "label": "M(n) · Battery Try"},
+        {"id": "blocks_ranking_try", "label": "M(n) · Blocks Ranking Try"},
+        {"id": "cover_blocks", "label": "M(n) · Cover Blocks"},
+        {"id": "press_button", "label": "M(n) · Press Button"},
+        {"id": "mn_average", "label": "M(n) · Average", "summary": true},
+        {"id": "total_average", "label": "Total Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "HiMem-WAM", "category": "WAM", "values": [28.0, 33.0, 32.0, 38.0, 27.0, 31.6, 28.0, 24.0, 19.0, 8.0, 19.8, 26.3], "is_proposed_method": true}
       ]
     }
   ]

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "arxiv-2606.27677v2",
+    "type": "paper-reported",
+    "name": "DIM-WAM",
+    "category": "WAM",
+    "arxiv_id": "2606.27677",
+    "version": "v2",
+    "year": 2026,
+    "title": "DIM-WAM: World-Action Modeling with Diverse Historical Event Memory",
+    "url": "https://arxiv.org/abs/2606.27677v2",
+    "pdf_url": "https://arxiv.org/pdf/2606.27677v2",
+    "pdf_sha256": "40E62192C505E65EA4D608121AED07225F9317D876B6C2A358F793C1A737AF16",
+    "extracted_at": "2026-08-04",
+    "extraction_status": "visually-verified",
+    "notes": "Verified DIM-WAM v2 Table II and protocol text in the arXiv HTML. Fast-WAM, LingBot-VA, and DiM-WAM are in-house protocol-matched evaluations on all nine RMBench tasks."
+  },
+  "result_groups": [
+    {
+      "benchmark": "rmbench",
+      "benchmark_name": "RMBench",
+      "location": "Table II, arXiv HTML",
+      "protocol": "All nine RMBench tasks under the audit-guided head + front camera protocol, 30-frame window, and 100 rollouts per task. LingBot-VA and DiM-WAM share 50 demonstrations and non-method optimization settings; Fast-WAM follows its official optimization recipe.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "Complete nine-task in-house WAM comparison. LingBot-VA and DiM-WAM are training-matched; Fast-WAM is protocol-matched but not training-matched.",
+      "tracks": [
+        {"id": "observe_pick_up", "label": "M(1) · Observe and Pick Up"},
+        {"id": "rearrange_blocks", "label": "M(1) · Rearrange Blocks"},
+        {"id": "put_back_block", "label": "M(1) · Put Back Block"},
+        {"id": "swap_blocks", "label": "M(1) · Swap Blocks"},
+        {"id": "swap_t", "label": "M(1) · Swap T"},
+        {"id": "m1_average", "label": "M(1) · Average", "summary": true},
+        {"id": "battery_try", "label": "M(n) · Battery Try"},
+        {"id": "blocks_ranking_try", "label": "M(n) · Blocks Ranking Try"},
+        {"id": "cover_blocks", "label": "M(n) · Cover Blocks"},
+        {"id": "press_button", "label": "M(n) · Press Button"},
+        {"id": "mn_average", "label": "M(n) · Average", "summary": true},
+        {"id": "total_average", "label": "Overall Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "Fast-WAM", "category": "WAM", "values": [2.0, 0.0, 0.0, 3.0, 9.0, 2.8, 5.0, 17.0, 0.0, 0.0, 5.5, 4.0]},
+        {"model": "LingBot-VA", "category": "WAM", "values": [4.0, 63.0, 41.0, 38.0, 25.0, 34.2, 33.0, 48.0, 42.0, 19.0, 35.5, 34.8]},
+        {"model": "DiM-WAM", "category": "WAM", "values": [13.0, 99.0, 98.0, 96.0, 97.0, 80.6, 48.0, 87.0, 56.0, 34.0, 56.3, 69.8], "is_proposed_method": true}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "arxiv-2608.02326v1",
+    "type": "paper-reported",
+    "name": "ChainVLA",
+    "category": "VLA",
+    "arxiv_id": "2608.02326",
+    "version": "v1",
+    "year": 2026,
+    "title": "ChainVLA: Chaining Vision-Language-Action Queries through a Unified Execution State for Long-Horizon Manipulation",
+    "url": "https://arxiv.org/abs/2608.02326v1",
+    "pdf_url": "https://arxiv.org/pdf/2608.02326v1",
+    "pdf_sha256": "C9F341BE3968776DA41A0EFAE980319B69C98EAF05493DFD3D3C5D3ABF2A1962",
+    "extracted_at": "2026-08-04",
+    "extraction_status": "visually-verified",
+    "notes": "Verified ChainVLA v1 Table 1 in the arXiv HTML. The paper reports all five RMBench M(1) tasks but does not report the four M(n) tasks."
+  },
+  "result_groups": [
+    {
+      "benchmark": "rmbench",
+      "benchmark_name": "RMBench",
+      "location": "Table 1, arXiv HTML",
+      "protocol": "Five RMBench M(1) tasks. Success rates are reported per task with an M(1) macro average; M(n) tasks are not evaluated in this table.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "Complete M(1)-suite result but incomplete nine-task RMBench coverage. The row is displayed for task-level comparison and excluded from Total Average ranking.",
+      "tracks": [
+        {"id": "observe_pick_up", "label": "M(1) · Observe and Pick Up"},
+        {"id": "rearrange_blocks", "label": "M(1) · Rearrange Blocks"},
+        {"id": "put_back_block", "label": "M(1) · Put Back Block"},
+        {"id": "swap_blocks", "label": "M(1) · Swap Blocks"},
+        {"id": "swap_t", "label": "M(1) · Swap T"},
+        {"id": "m1_average", "label": "M(1) · Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "ChainVLA", "category": "VLA", "values": [11.0, 93.0, 96.0, 74.0, 40.0, 62.8], "is_proposed_method": true, "exclude_from_ranking": true, "ranking_group": "partial"}
+      ]
+    }
+  ]
+}

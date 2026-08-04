@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "arxiv-2604.13942v1",
+    "type": "paper-reported",
+    "name": "Goal2Skill",
+    "category": "VLA",
+    "arxiv_id": "2604.13942",
+    "version": "v1",
+    "year": 2026,
+    "title": "Goal2Skill: Long-Horizon Manipulation with Adaptive Planning and Reflection",
+    "url": "https://arxiv.org/abs/2604.13942v1",
+    "pdf_url": "https://arxiv.org/pdf/2604.13942v1",
+    "pdf_sha256": "68342E3CC226494425CAE2B1447430B39248B7B3C32CF26A96229599173D4964",
+    "extracted_at": "2026-08-04",
+    "extraction_status": "visually-verified",
+    "notes": "Verified Goal2Skill v1 Table 1 and protocol text in the arXiv HTML. The paper evaluates five representative RMBench tasks with 50 demonstrations and 100 rollouts per task."
+  },
+  "result_groups": [
+    {
+      "benchmark": "rmbench",
+      "benchmark_name": "RMBench",
+      "location": "Table 1, arXiv HTML",
+      "protocol": "Five representative RMBench tasks: two M(1) and three M(n) tasks, trained with 50 expert demonstrations per task and evaluated over 100 rollout episodes.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "The reported 32.4 average is over a custom five-task subset, not the full M(1), M(n), or nine-task benchmark. It is excluded from Total Average ranking.",
+      "tracks": [
+        {"id": "observe_pick_up", "label": "M(1) · Observe and Pick Up"},
+        {"id": "rearrange_blocks", "label": "M(1) · Rearrange Blocks"},
+        {"id": "battery_try", "label": "M(n) · Battery Try"},
+        {"id": "blocks_ranking_try", "label": "M(n) · Blocks Ranking Try"},
+        {"id": "press_button", "label": "M(n) · Press Button"},
+        {"id": "reported_average", "label": "Reported Average · 5 tasks", "summary": true}
+      ],
+      "rows": [
+        {"model": "Goal2Skill", "category": "VLA", "values": [8.0, 38.0, 46.0, 60.0, 10.0, 32.4], "is_proposed_method": true, "exclude_from_ranking": true, "ranking_group": "partial"}
+      ]
+    }
+  ]
+}

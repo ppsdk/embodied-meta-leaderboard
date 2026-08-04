@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "arxiv-2606.05979v1",
+    "type": "paper-reported",
+    "name": "World-Language-Action Model",
+    "category": "WAM",
+    "arxiv_id": "2606.05979",
+    "version": "v1",
+    "year": 2026,
+    "title": "World-Language-Action Model for Unified World Modeling, Language Reasoning, and Action Synthesis",
+    "url": "https://arxiv.org/abs/2606.05979v1",
+    "pdf_url": "https://arxiv.org/pdf/2606.05979v1",
+    "pdf_sha256": "470577B0347C361B12B0DAAF791197649A1157AACFF494107639638E04ABD442",
+    "extracted_at": "2026-08-04",
+    "extraction_status": "visually-verified",
+    "notes": "Verified WLA v1 Table 2 and evaluation text in the arXiv HTML. WLA-0 is evaluated on the complete four-task RMBench M(n) subset."
+  },
+  "result_groups": [
+    {
+      "benchmark": "rmbench",
+      "benchmark_name": "RMBench",
+      "location": "Table 2, arXiv HTML",
+      "protocol": "Complete four-task RMBench M(n) subset. One model is trained per task for 30k steps following the paper's single-task setup.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "Complete M(n)-suite result but no M(1) evaluation. The row is displayed for M(n) comparison and excluded from nine-task Total Average ranking.",
+      "tracks": [
+        {"id": "battery_try", "label": "M(n) · Battery Try"},
+        {"id": "blocks_ranking_try", "label": "M(n) · Blocks Ranking Try"},
+        {"id": "cover_blocks", "label": "M(n) · Cover Blocks"},
+        {"id": "press_button", "label": "M(n) · Press Button"},
+        {"id": "mn_average", "label": "M(n) · Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "WLA-0", "category": "WAM", "values": [45.0, 23.0, 84.0, 74.0, 56.5], "is_proposed_method": true, "exclude_from_ranking": true, "ranking_group": "partial"}
+      ]
+    }
+  ]
+}

@@ -34,8 +34,8 @@ class CoreTests(unittest.TestCase):
 
     def test_local_paper_manifests(self):
         records, sources = module.load_paper_sources()
-        self.assertEqual(len(sources), 16)
-        self.assertGreaterEqual(len(records), 900)
+        self.assertEqual(len(sources), 21)
+        self.assertGreaterEqual(len(records), 980)
         self.assertEqual({record["benchmark"] for record in records}, {"calvin", "libero", "simpler", "rmbench", "robotwin2", "pi07_xembodiment"})
         self.assertTrue(all(record["evidence_type"] == "paper-reported" for record in records))
         models = {record["model"] for record in records}
@@ -47,6 +47,10 @@ class CoreTests(unittest.TestCase):
         self.assertTrue(any(source.get("reporting_role") == "secondary-survey" for source in sources))
         self.assertTrue(any(record.get("is_summary") for record in records))
         self.assertIn("Mem-0", models)
+        for model in {"ChainVLA", "Chronos", "DiM-WAM", "Goal2Skill", "WLA-0"}:
+            self.assertIn(model, models)
+        self.assertTrue(any(record["model"] == "HiMem-WAM" and record["benchmark"] == "rmbench" for record in records))
+        self.assertTrue(any(record["model"] == "ChainVLA" and record.get("exclude_from_ranking") for record in records))
 
     def test_robomme_parser_and_suite_aggregation(self):
         html = '''<script>var RESULTS = {

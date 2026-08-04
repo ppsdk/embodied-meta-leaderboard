@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "arxiv-2606.30318v1",
+    "type": "paper-reported",
+    "name": "Chronos",
+    "category": "Policy",
+    "arxiv_id": "2606.30318",
+    "version": "v1",
+    "year": 2026,
+    "title": "Chronos: A Physics-Informed Full-History Framework for Non-Markovian Long-Horizon Manipulation",
+    "url": "https://arxiv.org/abs/2606.30318v1",
+    "pdf_url": "https://arxiv.org/pdf/2606.30318v1",
+    "pdf_sha256": "669889EE5BD972FA921AF67A0D2BC403BEE20D60E38154A2CDC6D4624B0168FD",
+    "extracted_at": "2026-08-04",
+    "extraction_status": "visually-verified",
+    "notes": "Verified Chronos v1 Table V in the arXiv HTML. The paper evaluates seven of the nine RMBench tasks with 50 demonstrations and 100 evaluation trials."
+  },
+  "result_groups": [
+    {
+      "benchmark": "rmbench",
+      "benchmark_name": "RMBench",
+      "location": "Table V, arXiv HTML",
+      "protocol": "Seven-task RMBench subset with 50 demonstrations and 100 evaluation trials per reported task. Observe and Pick Up and Blocks Ranking Try are omitted.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "The reported 73.6 average is over a seven-task subset rather than all nine RMBench tasks. It is retained as a source-protocol average and excluded from Total Average ranking.",
+      "tracks": [
+        {"id": "rearrange_blocks", "label": "M(1) · Rearrange Blocks"},
+        {"id": "put_back_block", "label": "M(1) · Put Back Block"},
+        {"id": "swap_blocks", "label": "M(1) · Swap Blocks"},
+        {"id": "swap_t", "label": "M(1) · Swap T"},
+        {"id": "battery_try", "label": "M(n) · Battery Try"},
+        {"id": "cover_blocks", "label": "M(n) · Cover Blocks"},
+        {"id": "press_button", "label": "M(n) · Press Button"},
+        {"id": "reported_average", "label": "Reported Average · 7 tasks", "summary": true}
+      ],
+      "rows": [
+        {"model": "Chronos", "category": "Policy", "values": [98.0, 98.0, 99.0, 93.0, 29.0, 96.0, 2.0, 73.6], "is_proposed_method": true, "exclude_from_ranking": true, "ranking_group": "partial"}
+      ]
+    }
+  ]
+}

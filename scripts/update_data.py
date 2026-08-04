@@ -192,7 +192,7 @@ def load_paper_sources() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
                         "protocol": group["protocol"],
                         "comparability_note": group["comparability_note"],
                     }
-                    for optional_field in ("embodied_pretraining", "is_proposed_method", "exclude_from_ranking"):
+                    for optional_field in ("embodied_pretraining", "is_proposed_method", "exclude_from_ranking", "ranking_group"):
                         if optional_field in row:
                             record[optional_field] = row[optional_field]
                     source_records.append(record)
@@ -414,6 +414,7 @@ def robomme_records(payload: dict[str, Any]) -> list[dict[str, Any]]:
             "primary_unit": "0-1",
             "official_url": ROBOMME_URL,
             "exclude_from_ranking": excluded,
+            "ranking_group": "reference" if excluded else "ranked",
         }
         records.append(
             {

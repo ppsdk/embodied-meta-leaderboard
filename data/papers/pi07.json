@@ -30,7 +30,7 @@
       ],
       "rows": [
         {"model": "π0.7", "category": "VLA", "values": [80.0], "is_proposed_method": true},
-        {"model": "Expert teleoperators", "category": "Policy", "values": [80.6], "exclude_from_ranking": true}
+        {"model": "Expert teleoperators", "category": "Policy", "values": [80.6], "exclude_from_ranking": true, "ranking_group": "reference"}
       ]
     }
   ]

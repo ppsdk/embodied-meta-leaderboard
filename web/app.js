@@ -105,6 +105,7 @@ const TRACK_SPECS = {
     ["press_button", "Press Button"],
     ["mn_average", "M(n) Avg"],
     ["total_average", "Total Avg"],
+    ["reported_average", "Reported Avg*"],
   ],
   robotwin2: [
     ["clean", "Clean / Easy"],
@@ -148,9 +149,9 @@ function wideRows(benchmark) {
     groups.get(key).tracks[trackKey] = item;
   });
   return [...groups.values()].sort((a, b) => {
-    const excludedA = Boolean(a.base.exclude_from_ranking);
-    const excludedB = Boolean(b.base.exclude_from_ranking);
-    if (excludedA !== excludedB) return excludedA ? -1 : 1;
+    const bucketA = rankingBucket(a.base);
+    const bucketB = rankingBucket(b.base);
+    if (bucketA !== bucketB) return bucketA - bucketB;
     const scoreA = groupRankingScore(a);
     const scoreB = groupRankingScore(b);
     return scoreB - scoreA
@@ -158,6 +159,12 @@ function wideRows(benchmark) {
       || String(b.base.source_id).localeCompare(String(a.base.source_id), "zh-CN")
       || String(a.base.model).localeCompare(String(b.base.model), "zh-CN");
   });
+}
+
+function rankingBucket(item) {
+  if (item.ranking_group === "reference") return 0;
+  if (item.exclude_from_ranking) return 2;
+  return 1;
 }
 
 function groupRankingScore(group) {
@@ -193,7 +200,10 @@ function renderBenchmarkRecords() {
       previousScore = rankingScore;
       previousRank = rank;
     }
-    const sourceDetail = `${sourceEvidenceLabel(source)} · ${item.primary_metric} · ${item.primary_unit} · ${availableTracks.length}/${specs.length} tracks`;
+    const coverageDetail = benchmark === "rmbench"
+      ? (group.tracks.total_average ? "完整 9-task" : `部分协议 · ${availableTracks.length} 列`)
+      : `${availableTracks.length}/${specs.length} tracks`;
+    const sourceDetail = `${sourceEvidenceLabel(source)} · ${item.primary_metric} · ${item.primary_unit} · ${coverageDetail}`;
     return `<tr>
       <td class="rank">${rank}</td>
       <td class="model-name">${escapeHtml(item.canonical_model || item.model)}${item.is_proposed_method ? ` <span class="proposed">本文</span>` : ""}</td>
@@ -204,7 +214,9 @@ function renderBenchmarkRecords() {
     </tr>`;
   }).join("");
   const benchmarkName = state.data.benchmarks.find(item => item.id === benchmark)?.name || benchmark;
-  $("#table-note").textContent = `当前显示 ${rows.length} 个“模型 × 来源快照”。${benchmarkName} 按每行可用 track 的平均表现跨来源统一排序；来源仅作标注，原始数值与单位保持不变。`;
+  $("#table-note").textContent = benchmark === "rmbench"
+    ? `当前显示 ${rows.length} 个“模型 × 来源快照”。RMBench 正式名次仅按完整九任务 Total Avg 排列；仅覆盖 M(1)、M(n) 或论文自定义子集的结果显示为“—”，Reported Avg* 保留论文原始子集平均值。`
+    : `当前显示 ${rows.length} 个“模型 × 来源快照”。${benchmarkName} 按每行可用 track 的平均表现跨来源统一排序；来源仅作标注，原始数值与单位保持不变。`;
   $("#empty-state").hidden = rows.length > 0;
 }
 
