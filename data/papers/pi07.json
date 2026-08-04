@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "arxiv-2604.15483v2",
+    "type": "paper-reported",
+    "name": "π0.7",
+    "category": "VLA",
+    "arxiv_id": "2604.15483",
+    "version": "v2",
+    "year": 2026,
+    "title": "π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities",
+    "url": "https://arxiv.org/abs/2604.15483v2",
+    "pdf_url": "https://arxiv.org/pdf/2604.15483v2",
+    "pdf_sha256": "54843C88FBABF6BCE53AB2EE94CAFC9A55C3D5639F7B74C5E8AD24485FE6863B",
+    "extracted_at": "2026-08-04",
+    "extraction_status": "visually-verified",
+    "notes": "Visually verified the π0.7 v2 cross-embodiment shirt-folding result and its expert-teleoperator comparison. The paper does not report LIBERO, SIMPLER, or RoboTwin scores for π0.7."
+  },
+  "result_groups": [
+    {
+      "benchmark": "pi07_xembodiment",
+      "benchmark_name": "π0.7 Cross-Embodiment",
+      "location": "Cross-embodiment shirt-folding result, PDF page 13",
+      "protocol": "Zero-shot shirt folding on a bimanual UR5e setup. π0.7 had not seen the task on this embodiment; expert teleoperators also performed the task on this robot for the first time.",
+      "metric": "Shirt folding success rate",
+      "unit": "%",
+      "comparability_note": "Paper-native cross-embodiment evaluation. Do not compare this track directly with LIBERO, SIMPLER, or RoboTwin scores.",
+      "tracks": [
+        {"id": "shirt_folding_success", "label": "Zero-shot Shirt Folding · Success", "summary": true}
+      ],
+      "rows": [
+        {"model": "π0.7", "category": "VLA", "values": [80.0], "is_proposed_method": true},
+        {"model": "Expert teleoperators", "category": "Policy", "values": [80.6]}
+      ]
+    }
+  ]
+}

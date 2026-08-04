@@ -34,15 +34,17 @@ class CoreTests(unittest.TestCase):
 
     def test_local_paper_manifests(self):
         records, sources = module.load_paper_sources()
-        self.assertEqual(len(sources), 8)
-        self.assertGreaterEqual(len(records), 400)
-        self.assertEqual({record["benchmark"] for record in records}, {"libero", "simpler", "robotwin2"})
+        self.assertEqual(len(sources), 15)
+        self.assertGreaterEqual(len(records), 850)
+        self.assertEqual({record["benchmark"] for record in records}, {"calvin", "libero", "simpler", "robotwin2", "pi07_xembodiment"})
         self.assertTrue(all(record["evidence_type"] == "paper-reported" for record in records))
         models = {record["model"] for record in records}
-        for model in {"OpenVLA", "π0", "π0.5", "π0-FAST", "Fast-WAM", "LingBot-VA", "LingBot-VA 2.0", "Motus", "SmolVLA", "GR00T N1", "VLA-Thinker"}:
+        for model in {"OpenVLA", "π0", "π0.5", "π0.7", "π0-FAST", "Fast-WAM", "LingBot-VA", "LingBot-VA 2.0", "Motus", "ST-WAM", "DSWAM", "OA-WAM", "Light-WAM", "HiMem-WAM", "SmolVLA", "GR00T N1", "VLA-Thinker"}:
             self.assertIn(model, models)
         self.assertTrue(any(record["model"] == "Fast-WAM" and record["category"] == "WAM" for record in records))
         self.assertTrue(any(record["model"] == "LingBot-VA 2.0" and record["source_id"] == "arxiv-2607.08639v2" for record in records))
+        self.assertTrue(any(record["model"] == "π0.7" and record["benchmark"] == "pi07_xembodiment" for record in records))
+        self.assertTrue(any(source.get("reporting_role") == "secondary-survey" for source in sources))
         self.assertTrue(any(record.get("is_summary") for record in records))
 
     def test_paper_and_live_ranking_scopes_are_separate(self):

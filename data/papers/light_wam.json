@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "arxiv-2606.08242v1",
+    "type": "paper-reported",
+    "name": "Light-WAM",
+    "category": "WAM",
+    "arxiv_id": "2606.08242",
+    "version": "v1",
+    "year": 2026,
+    "title": "Light-WAM: Efficient World Action Models with State-Fusion Action Decoding",
+    "url": "https://arxiv.org/abs/2606.08242v1",
+    "pdf_url": "https://arxiv.org/pdf/2606.08242v1",
+    "pdf_sha256": "7028480B1F8CEE5674CDC9FD7F9C6619B65E5CC8C8CB6D76558567A11A0928C1",
+    "extracted_at": "2026-08-04",
+    "extraction_status": "visually-verified",
+    "notes": "Visually verified Light-WAM v1 Tables 1 and 2. The source compares recent VLA and WAM methods on LIBERO and RoboTwin 2.0."
+  },
+  "result_groups": [
+    {
+      "benchmark": "libero",
+      "benchmark_name": "LIBERO",
+      "location": "Table 1, PDF page 6",
+      "protocol": "Four LIBERO suites with suite success rates and the reported macro average.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "Light-WAM paper comparison snapshot; embodied pretraining and policy architectures differ across rows.",
+      "tracks": [
+        {"id": "lightwam_libero_spatial", "label": "Light-WAM Table 1 · Spatial"},
+        {"id": "lightwam_libero_object", "label": "Light-WAM Table 1 · Object"},
+        {"id": "lightwam_libero_goal", "label": "Light-WAM Table 1 · Goal"},
+        {"id": "lightwam_libero_long", "label": "Light-WAM Table 1 · Long"},
+        {"id": "lightwam_libero_average", "label": "Light-WAM Table 1 · Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "OpenVLA", "category": "VLA", "values": [84.7, 88.4, 79.2, 53.7, 76.5]},
+        {"model": "OpenVLA-OFT", "category": "VLA", "values": [97.6, 98.4, 97.9, 94.5, 97.1]},
+        {"model": "VLA-Adapter", "category": "VLA", "values": [96.0, 96.8, 97.4, 94.4, 96.2]},
+        {"model": "π0", "category": "VLA", "values": [96.8, 98.8, 95.8, 85.2, 94.1]},
+        {"model": "π0.5", "category": "VLA", "values": [98.8, 98.2, 98.0, 92.4, 96.9]},
+        {"model": "Motus", "category": "WAM", "values": [96.8, 99.8, 96.6, 97.6, 97.7]},
+        {"model": "LingBot-VA", "category": "WAM", "values": [98.5, 99.6, 97.2, 98.5, 98.5]},
+        {"model": "Fast-WAM", "category": "WAM", "values": [97.0, 99.4, 96.6, 94.8, 97.0]},
+        {"model": "Light-WAM", "category": "WAM", "values": [98.2, 99.6, 97.8, 93.0, 97.2], "is_proposed_method": true}
+      ]
+    },
+    {
+      "benchmark": "robotwin2",
+      "benchmark_name": "RoboTwin 2.0",
+      "location": "Table 2, PDF page 6",
+      "protocol": "RoboTwin 2.0 clean and randomized settings with the reported average success rate.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "Light-WAM paper comparison snapshot. The source separately labels rows with and without embodied pretraining.",
+      "tracks": [
+        {"id": "lightwam_robotwin_clean", "label": "Light-WAM Table 2 · Clean"},
+        {"id": "lightwam_robotwin_randomized", "label": "Light-WAM Table 2 · Randomized"},
+        {"id": "lightwam_robotwin_average", "label": "Light-WAM Table 2 · Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "π0", "category": "VLA", "values": [65.9, 58.4, 62.2]},
+        {"model": "π0.5", "category": "VLA", "values": [82.7, 76.8, 79.8]},
+        {"model": "X-VLA", "category": "VLA", "values": [72.9, 72.8, 72.9]},
+        {"model": "Motus w/ EPT", "category": "WAM", "values": [88.7, 87.0, 87.8]},
+        {"model": "Motus w/o EPT", "category": "WAM", "values": [72.8, 77.0, 74.9]},
+        {"model": "LingBot-VA w/ EPT", "category": "WAM", "values": [92.9, 91.5, 92.2]},
+        {"model": "LingBot-VA w/o EPT", "category": "WAM", "values": [80.6, null, 80.6]},
+        {"model": "Fast-WAM", "category": "WAM", "values": [91.9, 91.8, 91.9]},
+        {"model": "Light-WAM", "category": "WAM", "values": [76.4, 76.3, 76.4], "is_proposed_method": true}
+      ]
+    }
+  ]
+}

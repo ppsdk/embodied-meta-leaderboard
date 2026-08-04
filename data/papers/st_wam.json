@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "arxiv-2607.28993v1",
+    "type": "paper-reported",
+    "name": "ST-WAM",
+    "category": "WAM",
+    "arxiv_id": "2607.28993",
+    "version": "v1",
+    "year": 2026,
+    "title": "ST-WAM: Semantic-Temporal World Action Model for Robust Manipulation under Visual Distribution Shifts",
+    "url": "https://arxiv.org/abs/2607.28993v1",
+    "pdf_url": "https://arxiv.org/pdf/2607.28993v1",
+    "pdf_sha256": "0C31090B27A4C604B596373354950B462CF387098C2BB993305DFCEE6C155853",
+    "extracted_at": "2026-08-04",
+    "extraction_status": "visually-verified",
+    "notes": "Visually verified ST-WAM v1 Tables 1 and 2. The comparison snapshots include recent VLA and WAM baselines on LIBERO and RoboTwin 2.0."
+  },
+  "result_groups": [
+    {
+      "benchmark": "libero",
+      "benchmark_name": "LIBERO",
+      "location": "Table 1, PDF page 5",
+      "protocol": "Four LIBERO suites with suite success rates and the reported macro average.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "ST-WAM paper comparison snapshot; training recipes and embodied pretraining differ across baselines.",
+      "tracks": [
+        {"id": "stwam_libero_spatial", "label": "ST-WAM Table 1 · Spatial"},
+        {"id": "stwam_libero_object", "label": "ST-WAM Table 1 · Object"},
+        {"id": "stwam_libero_goal", "label": "ST-WAM Table 1 · Goal"},
+        {"id": "stwam_libero_long", "label": "ST-WAM Table 1 · Long"},
+        {"id": "stwam_libero_average", "label": "ST-WAM Table 1 · Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "π0", "category": "VLA", "values": [98.0, 96.8, 94.4, 88.4, 94.4]},
+        {"model": "π0.5", "category": "VLA", "values": [98.8, 98.2, 98.0, 92.4, 96.9]},
+        {"model": "IntentVLA", "category": "VLA", "values": [99.3, 99.7, 98.1, 97.4, 98.6]},
+        {"model": "Fast-WAM", "category": "WAM", "values": [98.2, 100.0, 97.0, 95.2, 97.6]},
+        {"model": "Motus", "category": "WAM", "values": [96.8, 99.8, 96.6, 97.6, 97.7]},
+        {"model": "LingBot-VA", "category": "WAM", "values": [98.5, 99.6, 97.2, 98.5, 98.5]},
+        {"model": "Mask World Model", "category": "WAM", "values": [98.8, 100.0, 98.2, 96.0, 98.3]},
+        {"model": "MaskWAM", "category": "WAM", "values": [98.8, 100.0, 98.2, 96.4, 98.4]},
+        {"model": "GeoSem-WAM", "category": "WAM", "values": [99.0, 100.0, 98.2, 97.0, 98.6]},
+        {"model": "LaWAM", "category": "WAM", "values": [99.4, 99.6, 98.4, 97.0, 98.6]},
+        {"model": "ST-WAM", "category": "WAM", "values": [99.0, 100.0, 99.0, 96.8, 98.7], "is_proposed_method": true}
+      ]
+    },
+    {
+      "benchmark": "robotwin2",
+      "benchmark_name": "RoboTwin 2.0",
+      "location": "Table 2, PDF page 5",
+      "protocol": "RoboTwin 2.0 clean and randomized settings with the reported average success rate.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "ST-WAM paper snapshot; compare values within this clean/randomized evaluation protocol.",
+      "tracks": [
+        {"id": "stwam_robotwin_clean", "label": "ST-WAM Table 2 · Clean"},
+        {"id": "stwam_robotwin_randomized", "label": "ST-WAM Table 2 · Randomized"},
+        {"id": "stwam_robotwin_average", "label": "ST-WAM Table 2 · Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "π0", "category": "VLA", "values": [65.92, 58.40, 62.16]},
+        {"model": "π0.5", "category": "VLA", "values": [82.74, 76.76, 79.75]},
+        {"model": "GigaWorld-Policy", "category": "WAM", "values": [87.0, 85.0, 86.0]},
+        {"model": "Motus", "category": "WAM", "values": [88.66, 87.02, 87.84]},
+        {"model": "LaWAM", "category": "WAM", "values": [92.64, 89.80, 91.22]},
+        {"model": "Fast-WAM", "category": "WAM", "values": [91.88, 91.78, 91.83]},
+        {"model": "LingBot-VA", "category": "WAM", "values": [92.90, 91.50, 92.20]},
+        {"model": "GeoSem-WAM", "category": "WAM", "values": [92.94, 92.14, 92.54]},
+        {"model": "ST-WAM", "category": "WAM", "values": [93.06, 92.48, 92.77], "is_proposed_method": true}
+      ]
+    }
+  ]
+}

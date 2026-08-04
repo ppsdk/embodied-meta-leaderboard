@@ -23,6 +23,10 @@ function evidenceLabel(value) {
   return value === "paper-reported" ? "论文报告" : "官方在线";
 }
 
+function sourceEvidenceLabel(source) {
+  return source?.reporting_role === "secondary-survey" ? "综述二手汇总" : evidenceLabel(source?.source_type);
+}
+
 function renderCoverage() {
   $("#benchmark-coverage").innerHTML = state.data.benchmarks.map(item => `
     <button type="button" data-view="${escapeHtml(item.id)}">
@@ -40,7 +44,7 @@ function renderCoverage() {
 function renderSources() {
   $("#source-cards").innerHTML = state.data.sources.map(source => `
     <article class="source-card">
-      <div class="top"><span class="badge ${escapeHtml(source.category)}">${escapeHtml(source.category)}</span><span class="evidence-badge ${escapeHtml(source.source_type)}">${escapeHtml(evidenceLabel(source.source_type))}</span></div>
+      <div class="top"><span class="badge ${escapeHtml(source.category)}">${escapeHtml(source.category)}</span><span class="evidence-badge ${escapeHtml(source.source_type)}">${escapeHtml(sourceEvidenceLabel(source))}</span></div>
       <h3>${escapeHtml(source.name)}</h3>
       <p>${escapeHtml(source.notes)}</p>
       <p>${source.records} 条展示记录${source.raw_records ? `（${source.raw_records} 条原始提交）` : ""} · ${source.tracks.length} 个 track<br>${source.source_type === "paper-reported" ? "本地核验" : "同步"}：${escapeHtml(formatDate(source.fetched_at))}</p>
@@ -53,6 +57,8 @@ const TRACK_SPECS = {
     ["train_d_test_d", "Train D → D"],
     ["train_abcd_test_d", "Train ABCD → D"],
     ["train_abc_test_d", "Train ABC → D"],
+    ["survey_calvin_abcd", "Survey · ABCD"],
+    ["survey_calvin_abcdd", "Survey · ABCDD"],
   ],
   libero: [
     ["spatial", "Spatial"],
@@ -74,6 +80,10 @@ const TRACK_SPECS = {
     ["widowx_eggplant_success", "WidowX · Eggplant"],
     ["widowx_spoon_success", "WidowX · Spoon"],
     ["widowx_stack_success", "WidowX · Stack"],
+    ["average", "Reported Average"],
+    ["survey_simpler_google", "Survey · Google Robot"],
+    ["survey_simpler_widowx", "Survey · WidowX"],
+    ["survey_simpler_other", "Survey · Other"],
   ],
   robotwin2: [
     ["easy", "Easy"],
@@ -86,6 +96,9 @@ const TRACK_SPECS = {
     ["perception", "Perception"],
     ["data_engine", "Data Engine"],
     ["policy_evaluator", "Policy Evaluator"],
+  ],
+  pi07_xembodiment: [
+    ["shirt_folding_success", "Shirt Folding"],
   ],
 };
 
@@ -144,7 +157,7 @@ function renderBenchmarkRecords() {
     const rank = previousScore !== null && Math.abs(rankingScore - previousScore) < 1e-9 ? previousRank : index + 1;
     previousScore = rankingScore;
     previousRank = rank;
-    const sourceDetail = `${evidenceLabel(item.evidence_type)} · ${item.primary_metric} · ${item.primary_unit} · ${availableTracks.length}/${specs.length} tracks`;
+    const sourceDetail = `${sourceEvidenceLabel(source)} · ${item.primary_metric} · ${item.primary_unit} · ${availableTracks.length}/${specs.length} tracks`;
     return `<tr>
       <td class="rank">${rank}</td>
       <td class="model-name">${escapeHtml(item.canonical_model || item.model)}${item.is_proposed_method ? ` <span class="proposed">本文</span>` : ""}</td>

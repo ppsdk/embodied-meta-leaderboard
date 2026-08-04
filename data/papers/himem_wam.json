@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "arxiv-2606.10363v1",
+    "type": "paper-reported",
+    "name": "HiMem-WAM",
+    "category": "WAM",
+    "arxiv_id": "2606.10363",
+    "version": "v1",
+    "year": 2026,
+    "title": "HiMem-WAM: Hierarchical Memory-Gated World Action Models for Robotic Manipulation",
+    "url": "https://arxiv.org/abs/2606.10363v1",
+    "pdf_url": "https://arxiv.org/pdf/2606.10363v1",
+    "pdf_sha256": "6422558341CFED04571A74C7EE5BD001E013498D267DE563D17B78EAE0D5F86E",
+    "extracted_at": "2026-08-04",
+    "extraction_status": "visually-verified",
+    "notes": "Visually verified HiMem-WAM v1 Table 2 on LIBERO. The comparison includes recent VLA, world-model, and WAM baselines."
+  },
+  "result_groups": [
+    {
+      "benchmark": "libero",
+      "benchmark_name": "LIBERO",
+      "location": "Table 2, PDF page 7",
+      "protocol": "Four LIBERO suites with suite success rates and the reported macro average.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "HiMem-WAM paper comparison snapshot; baseline training and pretraining protocols may differ.",
+      "tracks": [
+        {"id": "himemwam_libero_spatial", "label": "HiMem-WAM Table 2 · Spatial"},
+        {"id": "himemwam_libero_object", "label": "HiMem-WAM Table 2 · Object"},
+        {"id": "himemwam_libero_goal", "label": "HiMem-WAM Table 2 · Goal"},
+        {"id": "himemwam_libero_long", "label": "HiMem-WAM Table 2 · Long"},
+        {"id": "himemwam_libero_average", "label": "HiMem-WAM Table 2 · Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "OpenVLA", "category": "VLA", "values": [84.7, 88.4, 79.2, 53.7, 76.5]},
+        {"model": "SpatialVLA", "category": "VLA", "values": [88.2, 89.9, 78.6, 55.5, 78.1]},
+        {"model": "π0", "category": "VLA", "values": [96.8, 98.8, 95.8, 85.2, 94.2]},
+        {"model": "NORA-1.5", "category": "VLA", "values": [97.3, 96.4, 94.5, 89.6, 94.5]},
+        {"model": "AtomVLA", "category": "VLA", "values": [96.4, 99.6, 97.6, 94.4, 97.0]},
+        {"model": "WorldVLA", "category": "WAM", "values": [87.6, 96.2, 83.4, 60.0, 81.8]},
+        {"model": "Fast-WAM", "category": "WAM", "values": [98.2, 100.0, 97.0, 95.2, 97.6]},
+        {"model": "HiMem-WAM w/o Stage II", "category": "WAM", "values": [96.0, 99.6, 97.1, 93.8, 96.6]},
+        {"model": "HiMem-WAM", "category": "WAM", "values": [98.2, 99.8, 98.4, 94.5, 97.7], "is_proposed_method": true}
+      ]
+    }
+  ]
+}

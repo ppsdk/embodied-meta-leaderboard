@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "arxiv-2605.00080v1",
+    "type": "paper-reported",
+    "name": "World Model for Robot Learning survey",
+    "category": "WAM",
+    "reporting_role": "secondary-survey",
+    "arxiv_id": "2605.00080",
+    "version": "v1",
+    "year": 2026,
+    "title": "World Model for Robot Learning: A Comprehensive Survey",
+    "url": "https://arxiv.org/abs/2605.00080v1",
+    "pdf_url": "https://arxiv.org/pdf/2605.00080v1",
+    "pdf_sha256": "1B035D79D5C135FD437E1BBE7625A7E284A405E0451A240E816CE5DCAF35F586",
+    "extracted_at": "2026-08-04",
+    "extraction_status": "visually-verified",
+    "notes": "Secondary survey snapshot visually verified from arXiv HTML Tables 5 and 6. It is used to expand method coverage; the original method papers remain the primary evidence."
+  },
+  "result_groups": [
+    {
+      "benchmark": "libero",
+      "benchmark_name": "LIBERO",
+      "location": "Table 5, arXiv HTML",
+      "protocol": "Survey transcription of directly reported results under the standard LIBERO Spatial/Object/Goal/Long protocol.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "Secondary survey snapshot. Rows are grouped by world-model integration style in the survey; verify consequential claims against each original paper.",
+      "tracks": [
+        {"id": "wmsurvey_libero_spatial", "label": "World Model Survey Table 5 · Spatial"},
+        {"id": "wmsurvey_libero_object", "label": "World Model Survey Table 5 · Object"},
+        {"id": "wmsurvey_libero_goal", "label": "World Model Survey Table 5 · Goal"},
+        {"id": "wmsurvey_libero_long", "label": "World Model Survey Table 5 · Long"},
+        {"id": "wmsurvey_libero_average", "label": "World Model Survey Table 5 · Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "UniPi", "category": "WAM", "values": [null, null, null, 0.0, null]},
+        {"model": "MimicVideo", "category": "WAM", "values": [94.2, 96.8, 90.6, 94.0, 93.9]},
+        {"model": "Say-Dream-ACT", "category": "WAM", "values": [99.4, 99.2, 98.6, 95.4, 98.1]},
+        {"model": "UVA", "category": "WAM", "values": [null, null, null, 90.0, null]},
+        {"model": "VideoPolicy", "category": "WAM", "values": [null, null, null, 94.0, null]},
+        {"model": "Cosmos Policy", "category": "WAM", "values": [98.1, 100.0, 98.2, 97.6, 98.5]},
+        {"model": "UD-VLA", "category": "VLA", "values": [94.1, 95.7, 91.2, 89.6, 92.7]},
+        {"model": "Motus", "category": "WAM", "values": [96.8, 99.8, 96.6, 97.6, 97.7]},
+        {"model": "LingBot-VA", "category": "WAM", "values": [98.5, 99.6, 97.2, 98.5, 98.5]},
+        {"model": "RynnVLA-002", "category": "VLA", "values": [99.0, 99.8, 96.4, 94.4, 97.4]},
+        {"model": "DreamVLA", "category": "VLA", "values": [97.5, 94.0, 89.5, 89.5, 92.6]},
+        {"model": "UniVLA", "category": "VLA", "values": [96.5, 96.8, 95.6, 92.0, 95.2]},
+        {"model": "Unified VLA", "category": "VLA", "values": [95.4, 98.8, 93.6, 94.0, 95.5]},
+        {"model": "CoWVLA", "category": "VLA", "values": [97.2, 97.8, 94.6, 92.8, 95.6]},
+        {"model": "F1", "category": "VLA", "values": [98.2, 97.8, 95.4, 91.3, 95.7]},
+        {"model": "TriVLA", "category": "VLA", "values": [91.2, 93.8, 89.8, 73.2, 87.0]},
+        {"model": "VLA-JEPA", "category": "VLA", "values": [96.2, 99.6, 97.2, 95.8, 97.2]},
+        {"model": "JEPA-VLA", "category": "VLA", "values": [97.2, 98.0, 95.6, 94.8, 96.4]}
+      ]
+    },
+    {
+      "benchmark": "robotwin2",
+      "benchmark_name": "RoboTwin 2.0",
+      "location": "Table 6, arXiv HTML · RT-A/RT-B columns",
+      "protocol": "Survey RT-A and RT-B columns: the simple non-randomized RoboTwin setting and the harder randomized setting.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "Secondary survey snapshot. The survey groups results by reported protocol; verify exact task sets in the original papers.",
+      "tracks": [
+        {"id": "wmsurvey_robotwin_easy", "label": "World Model Survey Table 6 · Easy (RT-A)"},
+        {"id": "wmsurvey_robotwin_hard", "label": "World Model Survey Table 6 · Hard / Randomized (RT-B)"}
+      ],
+      "rows": [
+        {"model": "Vidar", "category": "WAM", "values": [65.8, 17.5]},
+        {"model": "Video2Act", "category": "WAM", "values": [54.6, 54.1]},
+        {"model": "Motus", "category": "WAM", "values": [88.7, 87.0]},
+        {"model": "LingBot-VA", "category": "WAM", "values": [92.9, 91.6]},
+        {"model": "LingBot-VLA", "category": "VLA", "values": [88.6, 86.7]},
+        {"model": "BagelVLA", "category": "VLA", "values": [75.3, 20.9]},
+        {"model": "FRAPPE", "category": "WAM", "values": [57.5, 25.5]},
+        {"model": "InternVLA-A1", "category": "VLA", "values": [89.4, 87.0]},
+        {"model": "HALO", "category": "VLA", "values": [80.5, 26.4]},
+        {"model": "JEPA-VLA", "category": "VLA", "values": [73.5, 17.7]}
+      ]
+    },
+    {
+      "benchmark": "calvin",
+      "benchmark_name": "CALVIN",
+      "location": "Table 6, arXiv HTML · C-A/C-D columns",
+      "protocol": "Survey C-A and C-D columns, labeled CALVIN ABCD and ABCDD protocols in the source.",
+      "metric": "Average completed instruction chain length",
+      "unit": "steps",
+      "comparability_note": "Secondary survey snapshot. C-A/C-D are preserved as survey-native protocol columns rather than merged with the live CALVIN tracks.",
+      "tracks": [
+        {"id": "survey_calvin_abcd", "label": "World Model Survey Table 6 · CALVIN ABCD"},
+        {"id": "survey_calvin_abcdd", "label": "World Model Survey Table 6 · CALVIN ABCDD"}
+      ],
+      "rows": [
+        {"model": "UniPi", "category": "WAM", "values": [0.92, null]},
+        {"model": "VidMan", "category": "WAM", "values": [3.42, null]},
+        {"model": "VPP", "category": "WAM", "values": [4.33, null]},
+        {"model": "UD-VLA", "category": "VLA", "values": [null, 4.64]},
+        {"model": "BagelVLA", "category": "VLA", "values": [4.41, null]},
+        {"model": "GR-1", "category": "VLA", "values": [3.06, 4.21]},
+        {"model": "UP-VLA", "category": "VLA", "values": [4.08, 4.42]},
+        {"model": "DreamVLA", "category": "VLA", "values": [4.44, null]},
+        {"model": "Unified VLA", "category": "VLA", "values": [4.41, 4.63]},
+        {"model": "CoWVLA", "category": "VLA", "values": [4.21, 4.47]},
+        {"model": "TriVLA", "category": "VLA", "values": [4.37, null]}
+      ]
+    },
+    {
+      "benchmark": "simpler",
+      "benchmark_name": "SIMPLER",
+      "location": "Table 6, arXiv HTML · S-G/S-W/S-O columns",
+      "protocol": "Survey SIMPLER-style aggregate columns for Google Robot, WidowX, and other reported setups.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "Secondary survey snapshot. Cells containing two protocol variants (a/b) are omitted because the variants are not identified as a single comparable track.",
+      "tracks": [
+        {"id": "survey_simpler_google", "label": "World Model Survey Table 6 · Google Robot (S-G)"},
+        {"id": "survey_simpler_widowx", "label": "World Model Survey Table 6 · WidowX (S-W)"},
+        {"id": "survey_simpler_other", "label": "World Model Survey Table 6 · Other Setup (S-O)"}
+      ],
+      "rows": [
+        {"model": "VideoVLA", "category": "WAM", "values": [null, 53.1, 63.0]},
+        {"model": "UD-VLA", "category": "VLA", "values": [null, 62.5, null]},
+        {"model": "Unified VLA", "category": "VLA", "values": [null, 69.8, null]},
+        {"model": "CoWVLA", "category": "VLA", "values": [60.9, 76.0, null]},
+        {"model": "F1", "category": "VLA", "values": [null, null, 72.9]},
+        {"model": "VLA-JEPA", "category": "VLA", "values": [65.2, 57.3, null]},
+        {"model": "WoG", "category": "WAM", "values": [69.4, 63.5, null]}
+      ]
+    }
+  ]
+}

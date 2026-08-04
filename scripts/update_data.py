@@ -175,6 +175,7 @@ def load_paper_sources() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
                         "source_id": source["id"],
                         "source_file": path.relative_to(ROOT).as_posix(),
                         "evidence_type": "paper-reported",
+                        "reporting_role": source.get("reporting_role", "primary-paper"),
                         "ranking_scope": f"paper-reported:{source['id']}:{group['location']}:{track['id']}",
                         "paper": {
                             "source_name": source["name"],
@@ -185,6 +186,7 @@ def load_paper_sources() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
                             "pdf_url": source["pdf_url"],
                             "location": group["location"],
                             "extraction_status": source["extraction_status"],
+                            "reporting_role": source.get("reporting_role", "primary-paper"),
                         },
                         "protocol": group["protocol"],
                         "comparability_note": group["comparability_note"],
@@ -216,6 +218,7 @@ def load_paper_sources() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
                 "source_file": path.relative_to(ROOT).as_posix(),
                 "pdf_sha256": source["pdf_sha256"],
                 "extraction_status": source["extraction_status"],
+                "reporting_role": source.get("reporting_role", "primary-paper"),
             }
         )
     return records, sources

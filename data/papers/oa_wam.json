@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "arxiv-2605.06481v1",
+    "type": "paper-reported",
+    "name": "OA-WAM",
+    "category": "WAM",
+    "arxiv_id": "2605.06481",
+    "version": "v1",
+    "year": 2026,
+    "title": "OA-WAM: Object-Addressable World Action Model for Robust Robot Manipulation",
+    "url": "https://arxiv.org/abs/2605.06481v1",
+    "pdf_url": "https://arxiv.org/pdf/2605.06481v1",
+    "pdf_sha256": "83DF65B170D50640DBAF0E23DAD5C37F324EF22E26DFC022167BAEDC4790CA7D",
+    "extracted_at": "2026-08-04",
+    "extraction_status": "visually-verified",
+    "notes": "Visually verified OA-WAM v1 Table 1. The source reports recent VLA/WAM comparisons on LIBERO and four WidowX SIMPLER tasks."
+  },
+  "result_groups": [
+    {
+      "benchmark": "libero",
+      "benchmark_name": "LIBERO",
+      "location": "Table 1, PDF page 7",
+      "protocol": "Four LIBERO suites with suite success rates and the reported macro average.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "OA-WAM paper comparison snapshot; evaluation and training details may differ across baseline sources.",
+      "tracks": [
+        {"id": "oawam_libero_spatial", "label": "OA-WAM Table 1 · Spatial"},
+        {"id": "oawam_libero_object", "label": "OA-WAM Table 1 · Object"},
+        {"id": "oawam_libero_goal", "label": "OA-WAM Table 1 · Goal"},
+        {"id": "oawam_libero_long", "label": "OA-WAM Table 1 · Long"},
+        {"id": "oawam_libero_average", "label": "OA-WAM Table 1 · Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "OpenVLA", "category": "VLA", "values": [84.7, 88.4, 79.2, 53.7, 76.5]},
+        {"model": "SpatialVLA", "category": "VLA", "values": [88.2, 89.9, 78.6, 55.5, 78.1]},
+        {"model": "π0", "category": "VLA", "values": [96.8, 98.8, 95.8, 85.2, 94.2]},
+        {"model": "π0.5", "category": "VLA", "values": [98.8, 98.2, 98.0, 92.4, 96.9]},
+        {"model": "InternVLA-M1", "category": "VLA", "values": [98.0, 99.0, 93.8, 92.6, 95.9]},
+        {"model": "F1-VLA", "category": "VLA", "values": [98.2, 97.8, 95.4, 91.3, 95.7]},
+        {"model": "MemoryVLA", "category": "VLA", "values": [98.4, 98.4, 96.4, 93.4, 96.5]},
+        {"model": "VLA-JEPA", "category": "VLA", "values": [96.2, 99.6, 97.2, 95.8, 97.2]},
+        {"model": "CoWVLA", "category": "VLA", "values": [97.2, 97.8, 94.6, 92.8, 95.6]},
+        {"model": "ThinkAct", "category": "VLA", "values": [88.3, 91.4, 87.1, 70.9, 84.4]},
+        {"model": "VITA", "category": "VLA", "values": [95.9, 98.9, 95.1, 96.8, 96.7]},
+        {"model": "OA-WAM", "category": "WAM", "values": [98.9, 99.0, 97.4, 95.9, 97.8], "is_proposed_method": true}
+      ]
+    },
+    {
+      "benchmark": "simpler",
+      "benchmark_name": "SIMPLER",
+      "location": "Table 1, PDF page 7",
+      "protocol": "WidowX SIMPLER evaluation on Put Spoon on Towel, Put Carrot on Plate, Stack Green Block, and Put Eggplant in Basket; final success rate.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "OA-WAM paper WidowX comparison snapshot. F1-VLA does not report an average in the source table.",
+      "tracks": [
+        {"id": "widowx_spoon_success", "label": "WidowX · Put Spoon on Towel · Success"},
+        {"id": "widowx_carrot_success", "label": "WidowX · Put Carrot on Plate · Success"},
+        {"id": "widowx_stack_success", "label": "WidowX · Stack Green Block · Success"},
+        {"id": "widowx_eggplant_success", "label": "WidowX · Put Eggplant in Basket · Success"},
+        {"id": "average", "label": "OA-WAM Table 1 · Reported Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "SpatialVLA", "category": "VLA", "values": [16.7, 25.0, 29.2, 100.0, 42.7]},
+        {"model": "InternVLA-M1", "category": "VLA", "values": [87.5, 67.9, 31.3, 100.0, 71.7]},
+        {"model": "CogACT", "category": "VLA", "values": [71.7, 50.8, 15.0, 67.5, 51.3]},
+        {"model": "F1-VLA", "category": "VLA", "values": [50.0, 70.8, 50.0, 66.7, null]},
+        {"model": "MemoryVLA", "category": "VLA", "values": [75.0, 75.0, 37.5, 100.0, 71.9]},
+        {"model": "VLA-JEPA", "category": "VLA", "values": [75.0, 70.8, 12.5, 70.8, 57.3]},
+        {"model": "CoWVLA", "category": "VLA", "values": [79.2, 66.7, 62.5, 95.8, 76.0]},
+        {"model": "ThinkAct", "category": "VLA", "values": [58.3, 37.5, 8.7, 70.8, 43.8]},
+        {"model": "VITA", "category": "VLA", "values": [84.2, 68.8, 37.5, 95.6, 71.5]},
+        {"model": "OA-WAM", "category": "WAM", "values": [83.0, 71.1, 65.0, 98.2, 79.3], "is_proposed_method": true}
+      ]
+    }
+  ]
+}

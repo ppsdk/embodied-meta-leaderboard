@@ -2,12 +2,12 @@
 
 一个可部署到 GitHub Pages 的 VLA / WAM benchmark 榜单聚合器。它每天从官方在线来源获取数据，同时合并仓库内经过人工表格核验的 arXiv 论文结果。
 
-网页顶部明确列出当前覆盖的五个 benchmark：**CALVIN、LIBERO、SIMPLER、RoboTwin 2.0、WorldArena**。
+网页顶部明确列出当前覆盖的六个 benchmark：**CALVIN、LIBERO、SIMPLER、RoboTwin 2.0、WorldArena、π0.7 Cross-Embodiment**。
 
 数据分成两个证据层：
 
 - `official-live`：CALVIN、RoboTwin 2.0、WorldArena 的维护者在线榜单。
-- `paper-reported`：LIBERO、SIMPLER、RoboTwin 2.0 的 benchmark 论文和近期方法论文中，经过 PDF 页面和表格视觉核验的数值。
+- `paper-reported`：LIBERO、SIMPLER、RoboTwin 2.0 与 π0.7 论文原生 cross-embodiment 评测中，经过 PDF 页面和表格/正文视觉核验的数值。
 
 当前在线适配器：
 
@@ -25,8 +25,23 @@
 - `data/papers/vla_thinker.json`：arXiv:2603.14523v1，Table 2；包含 OpenVLA、π0-FAST、SmolVLA、GR00T N1、VLA-Thinker 等现代 VLA 快照
 - `data/papers/lingbot_va.json`：arXiv:2601.21998v2，LIBERO Table 2 与 RoboTwin Table 1
 - `data/papers/lingbot_va2.json`：arXiv:2607.08639v2，RoboTwin Table 1；包含 LingBot-VA 2.0
+- `data/papers/st_wam.json`：arXiv:2607.28993v1，LIBERO/RoboTwin Tables 1/2；包含 ST-WAM、LaWAM、GeoSem-WAM、MaskWAM、π0/π0.5 等
+- `data/papers/dswam.json`：arXiv:2607.04927v1，RoboTwin Table 1；包含 DSWAM、DeMaVLA、Fast-WAM、π0/π0.5 等
+- `data/papers/oa_wam.json`：arXiv:2605.06481v1，LIBERO/SIMPLER Table 1；包含 OA-WAM、VITA、VLA-JEPA、MemoryVLA、π0/π0.5 等
+- `data/papers/light_wam.json`：arXiv:2606.08242v1，LIBERO/RoboTwin Tables 1/2；包含 Light-WAM、Fast-WAM、LingBot-VA、π0/π0.5 等
+- `data/papers/himem_wam.json`：arXiv:2606.10363v1，LIBERO Table 2；包含 HiMem-WAM、WorldVLA、AtomVLA、NORA-1.5、π0 等
+- `data/papers/pi07.json`：arXiv:2604.15483v2，论文原生 zero-shot cross-embodiment shirt-folding 结果；π0.7 与 expert teleoperators
+- `data/papers/world_model_survey.json`：arXiv:2605.00080v1，综述 Tables 5/6；作为二手快照补充 LIBERO、RoboTwin、CALVIN、SIMPLER 方法覆盖
 
 每个论文源保存 arXiv ID、版本、稳定链接、PDF SHA-256、表格位置、评测协议、指标单位、抽取状态和可比性说明。现代比较表中的 baseline 行是对该表的忠实转录；除非来源清单另有说明，不代表本站已逐一回溯并重新核验每个 baseline 的原始论文。
+
+近期综述用于发现候选工作和核对 benchmark 覆盖，但不直接充当数值榜单来源：
+
+- [World Action Models: A Survey](https://arxiv.org/abs/2606.20781)：WAM 设计谱系与方法清单，不直接提供统一 benchmark 数值表
+- [Vision-Language-Action in Robotics: A Survey of Datasets, Benchmarks, and Data Engines](https://arxiv.org/abs/2604.23001v1)：VLA 数据集、benchmark 与数据引擎索引，不直接提供模型成绩表
+- [World Model for Robot Learning: A Comprehensive Survey](https://arxiv.org/abs/2605.00080v1)：Tables 5/6 含 LIBERO、RoboTwin、CALVIN、SIMPLER-style 代表性成绩，已作为 `secondary-survey` 二手快照加入
+
+综述二手快照会在网页中明确显示“综述二手汇总”，不会伪装成原方法论文结果；涉及关键比较时仍应回到对应方法论文的固定版本和原始表格核验。
 
 所有 benchmark 页面统一采用宽表：每个“模型 × 来源快照”一行，该 benchmark 的全部 track 横向展示。为保持页面简洁，榜单不展示 Embodied Pretraining 和完整协议文本；协议细节保留在本地论文清单、官方页面和 arXiv 来源中。
 

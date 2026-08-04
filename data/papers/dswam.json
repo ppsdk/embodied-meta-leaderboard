@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "arxiv-2607.04927v1",
+    "type": "paper-reported",
+    "name": "DSWAM",
+    "category": "WAM",
+    "arxiv_id": "2607.04927",
+    "version": "v1",
+    "year": 2026,
+    "title": "DSWAM: A Dual-System World Action Foundation Model for Fine-Grained Robot Manipulation",
+    "url": "https://arxiv.org/abs/2607.04927v1",
+    "pdf_url": "https://arxiv.org/pdf/2607.04927v1",
+    "pdf_sha256": "1E3360DF13A89572110BFC6149BDA1DFFB183A50FCD0CE2B0E1888731DDEF9D3",
+    "extracted_at": "2026-08-04",
+    "extraction_status": "visually-verified",
+    "notes": "Visually verified DSWAM v1 Table 1 on RoboTwin 2.0. Baseline rows are transcribed from the same comparison table."
+  },
+  "result_groups": [
+    {
+      "benchmark": "robotwin2",
+      "benchmark_name": "RoboTwin 2.0",
+      "location": "Table 1, PDF page 9",
+      "protocol": "RoboTwin 2.0 clean and randomized settings; success rates are reported separately for the two settings.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "DSWAM paper comparison snapshot; no average column is reported in the source table.",
+      "tracks": [
+        {"id": "dswam_robotwin_clean", "label": "DSWAM Table 1 · Clean"},
+        {"id": "dswam_robotwin_randomized", "label": "DSWAM Table 1 · Randomized"}
+      ],
+      "rows": [
+        {"model": "π0", "category": "VLA", "values": [65.92, 58.40]},
+        {"model": "π0.5", "category": "VLA", "values": [82.74, 76.76]},
+        {"model": "DeMaVLA", "category": "VLA", "values": [88.42, 86.78]},
+        {"model": "Motus", "category": "WAM", "values": [88.66, 87.02]},
+        {"model": "Fast-WAM", "category": "WAM", "values": [91.88, 91.78]},
+        {"model": "DSWAM", "category": "WAM", "values": [92.38, 91.90], "is_proposed_method": true}
+      ]
+    }
+  ]
+}
