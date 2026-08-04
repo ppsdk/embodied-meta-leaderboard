@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "arxiv-2601.21998v2",
+    "type": "paper-reported",
+    "name": "LingBot-VA",
+    "category": "WAM",
+    "arxiv_id": "2601.21998",
+    "version": "v2",
+    "year": 2026,
+    "title": "Causal World Modeling for Robot Control",
+    "url": "https://arxiv.org/abs/2601.21998v2",
+    "pdf_url": "https://arxiv.org/pdf/2601.21998v2",
+    "pdf_sha256": "57BD993B298765C005FC143E2550243CECB1E76C0682653634A85D34045B0442",
+    "extracted_at": "2026-08-04",
+    "extraction_status": "visually-verified",
+    "notes": "Visually verified LingBot-VA v2 Table 1 on RoboTwin 2.0 and Table 2 on LIBERO. Baselines are transcribed from this paper's comparison tables."
+  },
+  "result_groups": [
+    {
+      "benchmark": "libero",
+      "benchmark_name": "LIBERO",
+      "location": "Table 2, PDF page 14",
+      "protocol": "Four LIBERO suites; 500 demonstrations per suite; unsuccessful demonstrations filtered; three random seeds with 500 evaluation trials per seed.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "Single paper comparison snapshot; input modalities, training recipes, and evaluation protocols differ across baselines.",
+      "tracks": [
+        {"id": "lingbot_libero_spatial", "label": "LingBot-VA Table 2 · Spatial"},
+        {"id": "lingbot_libero_object", "label": "LingBot-VA Table 2 · Object"},
+        {"id": "lingbot_libero_goal", "label": "LingBot-VA Table 2 · Goal"},
+        {"id": "lingbot_libero_long", "label": "LingBot-VA Table 2 · Long"},
+        {"id": "lingbot_libero_average", "label": "LingBot-VA Table 2 · Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "Octo", "category": "VLA", "values": [78.9, 85.7, 84.6, 51.1, 75.1]},
+        {"model": "Seer", "category": "VLA", "values": [null, null, null, 87.7, null]},
+        {"model": "MoDE", "category": "VLA", "values": [null, null, null, 94.0, null]},
+        {"model": "SuSIE", "category": "VLA", "values": [null, null, null, 76.3, null]},
+        {"model": "SpatialVLA", "category": "VLA", "values": [88.2, 89.9, 78.6, 55.5, 78.1]},
+        {"model": "TraceVLA", "category": "VLA", "values": [84.6, 85.2, 75.1, 54.1, 74.8]},
+        {"model": "CoT-VLA", "category": "VLA", "values": [87.5, 91.6, 87.6, 69.0, 81.1]},
+        {"model": "ThinkAct", "category": "VLA", "values": [88.3, 91.4, 87.1, 70.9, 84.4]},
+        {"model": "SmolVLA", "category": "VLA", "values": [93.0, 94.0, 91.0, 77.0, 88.8]},
+        {"model": "CronusVLA", "category": "VLA", "values": [97.3, 99.6, 96.9, 94.0, 97.0]},
+        {"model": "FLOWER", "category": "VLA", "values": [97.1, 96.7, 95.6, 93.5, 95.7]},
+        {"model": "GR00T N1", "category": "VLA", "values": [94.4, 97.6, 93.0, 90.6, 93.9]},
+        {"model": "π0", "category": "VLA", "values": [96.8, 98.8, 95.8, 85.2, 94.1]},
+        {"model": "π0+FAST", "category": "VLA", "values": [96.4, 96.8, 88.6, 60.2, 85.5]},
+        {"model": "OpenVLA", "category": "VLA", "values": [84.7, 88.4, 79.2, 53.7, 76.5]},
+        {"model": "OpenVLA-OFT", "category": "VLA", "values": [97.6, 98.4, 97.9, 94.5, 97.1]},
+        {"model": "DD-VLA", "category": "VLA", "values": [97.2, 98.6, 97.4, 92.0, 96.3]},
+        {"model": "UniVLA", "category": "VLA", "values": [95.4, 98.8, 93.6, 94.0, 95.4]},
+        {"model": "X-VLA", "category": "VLA", "values": [98.2, 98.6, 97.8, 97.6, 98.1]},
+        {"model": "LingBot-VA", "category": "WAM", "values": [98.5, 99.6, 97.2, 98.5, 98.5], "stderr": [0.3, 0.3, 0.2, 0.5, null], "is_proposed_method": true}
+      ]
+    },
+    {
+      "benchmark": "robotwin2",
+      "benchmark_name": "RoboTwin 2.0",
+      "location": "Table 1, PDF page 13",
+      "protocol": "RoboTwin 2.0 50-task simulation; Easy uses fixed initial configurations and Hard uses randomized object poses and scene layouts.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "LingBot-VA paper snapshot; Easy/Hard are kept as the paper reports them.",
+      "tracks": [
+        {"id": "lingbot_robotwin_easy", "label": "LingBot-VA Table 1 · Easy"},
+        {"id": "lingbot_robotwin_hard", "label": "LingBot-VA Table 1 · Hard"},
+        {"id": "lingbot_robotwin_average", "label": "LingBot-VA Table 1 · Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "X-VLA", "category": "VLA", "values": [72.9, 72.8, 72.9]},
+        {"model": "π0.5", "category": "VLA", "values": [82.7, 76.8, 79.8]},
+        {"model": "Motus", "category": "WAM", "values": [88.7, 87.0, 87.9]},
+        {"model": "LingBot-VA", "category": "WAM", "values": [92.9, 91.6, 92.2], "is_proposed_method": true}
+      ]
+    }
+  ]
+}

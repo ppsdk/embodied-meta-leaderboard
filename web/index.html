@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A provenance-first meta leaderboard for VLA and embodied world/action models.">
-  <title>Embodied AI Meta-Leaderboard</title>
+  <meta name="description" content="A provenance-first benchmark leaderboard for VLA and embodied world/action models.">
+  <title>Embodied AI Benchmark Leaderboard</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -20,8 +20,8 @@
     <div class="hero-grid">
       <div>
         <p class="eyebrow">VLA · WAM · OFFICIAL + ARXIV DATA</p>
-        <h1>具身智能<br><em>总体榜单</em></h1>
-        <p class="lede">聚合官方在线榜单与经过表格核验的 arXiv 论文结果，保留原始指标、评测协议、表格位置、覆盖度与更新时间。综合分只使用官方在线数据。</p>
+        <h1>具身智能<br><em>Benchmark 榜单</em></h1>
+        <p class="lede">聚合官方在线榜单与经过表格核验的 arXiv 论文结果。每个 benchmark 独立展示全部 track，并保留来源、原始指标与更新时间。</p>
       </div>
       <div class="status-card">
         <div class="pulse"></div>
@@ -45,22 +45,8 @@
 
   <main>
     <section class="notice" id="methodology">
-      <span>实验性综合视图</span>
+      <span>证据说明</span>
       <p id="method-warning">不同 embodiment、训练数据与成功判据不能直接等价比较。</p>
-    </section>
-
-    <section class="score-guide" aria-labelledby="score-title">
-      <div>
-        <p class="kicker">Transparent scoring</p>
-        <h2 id="score-title">统一指标分 <small>0–100</small></h2>
-        <p>它表示原始指标在自身自然量程中的完成度，不再使用名次百分位冒充“归一化表现”。论文排名仍严格限制在同一表格和协议内。</p>
-      </div>
-      <div class="score-formulas">
-        <span><b>成功率 %</b>原值直接使用</span>
-        <span><b>AUC / 成功率 0–1</b>原值 × 100</span>
-        <span><b>CALVIN 0–5</b>平均长度 ÷ 5 × 100</span>
-        <span><b>WorldArena 0–100</b>原生分直接使用</span>
-      </div>
     </section>
 
     <section id="leaderboard" class="board-section">
@@ -72,9 +58,8 @@
         <div class="controls">
           <label>视图
             <select id="view-select">
-              <option value="meta">综合视图</option>
+              <option value="libero" selected>LIBERO</option>
               <option value="calvin">CALVIN</option>
-              <option value="libero">LIBERO</option>
               <option value="simpler">SIMPLER</option>
               <option value="robotwin2">RoboTwin 2.0</option>
               <option value="worldarena">WorldArena</option>
@@ -85,11 +70,6 @@
               <option value="all">全部</option>
               <option value="official-live">官方在线</option>
               <option value="paper-reported">论文报告</option>
-            </select>
-          </label>
-          <label>来源 / 快照
-            <select id="source-select">
-              <option value="all">全部来源</option>
             </select>
           </label>
           <label>类别

@@ -15,7 +15,7 @@ def main() -> int:
     args = parser.parse_args()
     data = json.loads(args.path.read_text(encoding="utf-8"))
     assert data["schema_version"] == 3
-    assert len(data["sources"]) >= 9, "expected official and expanded paper sources"
+    assert len(data["sources"]) >= 11, "expected official and expanded paper sources"
     assert not data["failures"], f"source failures: {data['failures']}"
     assert len(data["records"]) >= 100
     benchmark_ids = {item["id"] for item in data["benchmarks"]}

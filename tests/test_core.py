@@ -34,14 +34,15 @@ class CoreTests(unittest.TestCase):
 
     def test_local_paper_manifests(self):
         records, sources = module.load_paper_sources()
-        self.assertEqual(len(sources), 6)
-        self.assertGreaterEqual(len(records), 250)
+        self.assertEqual(len(sources), 8)
+        self.assertGreaterEqual(len(records), 400)
         self.assertEqual({record["benchmark"] for record in records}, {"libero", "simpler", "robotwin2"})
         self.assertTrue(all(record["evidence_type"] == "paper-reported" for record in records))
         models = {record["model"] for record in records}
-        for model in {"OpenVLA", "π0", "π0.5", "π0-FAST", "Fast-WAM", "LingBot-VA", "Motus", "SmolVLA", "GR00T N1", "VLA-Thinker"}:
+        for model in {"OpenVLA", "π0", "π0.5", "π0-FAST", "Fast-WAM", "LingBot-VA", "LingBot-VA 2.0", "Motus", "SmolVLA", "GR00T N1", "VLA-Thinker"}:
             self.assertIn(model, models)
         self.assertTrue(any(record["model"] == "Fast-WAM" and record["category"] == "WAM" for record in records))
+        self.assertTrue(any(record["model"] == "LingBot-VA 2.0" and record["source_id"] == "arxiv-2607.08639v2" for record in records))
         self.assertTrue(any(record.get("is_summary") for record in records))
 
     def test_paper_and_live_ranking_scopes_are_separate(self):

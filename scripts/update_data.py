@@ -151,10 +151,12 @@ def load_paper_sources() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
                     raise SourceError(f"Paper table width mismatch in {path}: {row['model']}")
                 for index, track in enumerate(tracks):
                     value = values[index]
+                    if value is None:
+                        continue
                     if not isinstance(value, (int, float)) or not math.isfinite(float(value)):
                         raise SourceError(f"Invalid paper value in {path}: {row['model']} / {track['id']}")
                     metrics: dict[str, Any] = {group["metric"]: value}
-                    if stderr is not None:
+                    if stderr is not None and stderr[index] is not None:
                         metrics["standard_error"] = stderr[index]
                     record = {
                         "benchmark": group["benchmark"],
@@ -661,14 +663,10 @@ def build_payload() -> dict[str, Any]:
         "schema_version": 3,
         "generated_at": utc_now(),
         "methodology": {
-            "label": "Experimental cross-benchmark view",
-            "normalization": "统一指标分使用可审计的 0–100 线性映射：百分比和原生 0–100 分直接使用，0–1 指标乘 100，CALVIN 平均完成长度除以 5 后乘 100。",
-            "aggregation": "综合分只使用 official-live 数据，是模型在各官方 track 的统一指标分的简单平均；名次百分位仅作为辅助字段，不参与综合分。",
-            "warning": "official-live 与 paper-reported 是两个证据层。论文结果只在同一论文、同一协议、同一 track 内排名，不与在线榜单或其他协议强行混排。",
+            "label": "Per-benchmark leaderboard",
+            "warning": "每个 benchmark 在页面中跨来源统一排序，来源仅作为溯源标注；不同指标、训练数据与协议仍需结合原始单位解读。",
             "meta_evidence_type": "official-live",
             "meta_source_count": sum(1 for source in sources if source["source_type"] == "official-live"),
-            "score_name": "统一指标分",
-            "score_range": "0–100",
         },
         "sources": sources,
         "failures": failures,

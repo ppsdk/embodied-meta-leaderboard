@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "arxiv-2607.08639v2",
+    "type": "paper-reported",
+    "name": "LingBot-VA 2.0",
+    "category": "WAM",
+    "arxiv_id": "2607.08639",
+    "version": "v2",
+    "year": 2026,
+    "title": "Native Video-Action Pretraining for Generalizable Robot Control",
+    "url": "https://arxiv.org/abs/2607.08639v2",
+    "pdf_url": "https://arxiv.org/pdf/2607.08639v2",
+    "pdf_sha256": "D0DE54D1E931C29A7F079A96F87D6B883F87C20415573A552E7878CE752DBDBD",
+    "extracted_at": "2026-08-04",
+    "extraction_status": "visually-verified",
+    "notes": "Visually verified LingBot-VA 2.0 Table 1 on RoboTwin 2.0. The table explicitly reports LingBot-VA as a prior baseline and LingBot-VA 2.0 as the proposed method."
+  },
+  "result_groups": [
+    {
+      "benchmark": "robotwin2",
+      "benchmark_name": "RoboTwin 2.0",
+      "location": "Table 1, PDF page 19",
+      "protocol": "RoboTwin 2.0 50-task bimanual simulation; Clean/Randomized correspond to Easy/Hard settings.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "LingBot-VA 2.0 paper snapshot; Clean, Randomized, and Average are reported in one table.",
+      "tracks": [
+        {"id": "lingbot2_robotwin_clean", "label": "LingBot-VA 2.0 Table 1 · Clean"},
+        {"id": "lingbot2_robotwin_randomized", "label": "LingBot-VA 2.0 Table 1 · Randomized"},
+        {"id": "lingbot2_robotwin_average", "label": "LingBot-VA 2.0 Table 1 · Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "X-VLA", "category": "VLA", "values": [72.9, 72.8, 72.9]},
+        {"model": "π0.5", "category": "VLA", "values": [82.7, 76.8, 79.8]},
+        {"model": "Motus", "category": "WAM", "values": [88.7, 87.0, 87.9]},
+        {"model": "LingBot-VA", "category": "WAM", "values": [92.9, 91.6, 92.2]},
+        {"model": "LingBot-VA 2.0", "category": "WAM", "values": [93.8, 93.4, 93.6], "is_proposed_method": true}
+      ]
+    }
+  ]
+}

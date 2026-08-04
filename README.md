@@ -1,6 +1,6 @@
 # Embodied AI Meta-Leaderboard
 
-一个可部署到 GitHub Pages 的 VLA / WAM 榜单聚合器。它每天从官方在线来源获取数据，同时合并仓库内经过人工表格核验的 arXiv 论文结果，并提供一个明确标注为实验性的跨 benchmark 综合视图。
+一个可部署到 GitHub Pages 的 VLA / WAM benchmark 榜单聚合器。它每天从官方在线来源获取数据，同时合并仓库内经过人工表格核验的 arXiv 论文结果。
 
 网页顶部明确列出当前覆盖的五个 benchmark：**CALVIN、LIBERO、SIMPLER、RoboTwin 2.0、WorldArena**。
 
@@ -23,8 +23,10 @@
 - `data/papers/openvla_oft.json`：arXiv:2502.19645v2，Table I；包含 OpenVLA、π0、π0 + FAST、OpenVLA-OFT 等
 - `data/papers/fast_wam.json`：arXiv:2603.16666v2，Tables 1/2；包含 π0/π0.5、LingBot-VA、Motus、Fast-WAM 等
 - `data/papers/vla_thinker.json`：arXiv:2603.14523v1，Table 2；包含 OpenVLA、π0-FAST、SmolVLA、GR00T N1、VLA-Thinker 等现代 VLA 快照
+- `data/papers/lingbot_va.json`：arXiv:2601.21998v2，LIBERO Table 2 与 RoboTwin Table 1
+- `data/papers/lingbot_va2.json`：arXiv:2607.08639v2，RoboTwin Table 1；包含 LingBot-VA 2.0
 
-每个论文源保存 arXiv ID、版本、稳定链接、PDF SHA-256、表格位置、评测协议、指标单位、抽取状态和可比性说明。论文记录只在同一论文、同一协议、同一 track 内排名，页面按年份倒序展示论文快照。现代比较表中的 baseline 行是对该表的忠实转录；除非来源清单另有说明，不代表本站已逐一回溯并重新核验每个 baseline 的原始论文。
+每个论文源保存 arXiv ID、版本、稳定链接、PDF SHA-256、表格位置、评测协议、指标单位、抽取状态和可比性说明。现代比较表中的 baseline 行是对该表的忠实转录；除非来源清单另有说明，不代表本站已逐一回溯并重新核验每个 baseline 的原始论文。
 
 所有 benchmark 页面统一采用宽表：每个“模型 × 来源快照”一行，该 benchmark 的全部 track 横向展示。为保持页面简洁，榜单不展示 Embodied Pretraining 和完整协议文本；协议细节保留在本地论文清单、官方页面和 arXiv 来源中。
 
@@ -59,14 +61,9 @@ GitHub Actions 通常可以直接访问 Hugging Face。如果你的 runner 也�
 
 定时任务每天 UTC 03:17 执行。在线适配器解析失败时，生成脚本会返回非零状态，因此不会用空数据覆盖上一份有效快照。arXiv 表格转录是版本固定、人工核验的数据；新增论文或论文版本变化后，需要更新对应本地 JSON 并重新核验表格。
 
-## 综合分规则
+## 页面排名规则
 
-1. 每条记录先按原始指标的自然量程映射为透明的 `score_100`：成功率百分比和原生 0–100 分数直接使用，0–1 指标乘 100，CALVIN 平均完成长度除以 5 后乘 100。
-2. 每个同来源、同协议、同 track 的层内名次继续保留；排名百分位仅作为辅助字段，不参与综合分。
-3. 同一 canonical model 在其出现过的 `official-live` track 上，对 `score_100` 取简单平均。
-4. 页面同时展示 benchmark/track 覆盖度和置信标签。
-
-论文记录不进入综合分。该分数用于检索与导航，不表示不同机器人本体、训练数据和评测协议已经实现严格可比。
+每个 benchmark 独立排名。页面按每行已有 track 的平均表现降序排列，不按数据来源拆分排名；来源只在表格中标注。原始数值和单位保持不变，缺失 track 显示为 `—`。
 
 ## 增加 benchmark
 
