@@ -1,4 +1,4 @@
-const state = { data: null, view: "meta", evidence: "all", source: "all", category: "all", search: "", track: "auto" };
+const state = { data: null, view: "meta", evidence: "all", source: "all", category: "all", search: "" };
 
 const $ = (selector) => document.querySelector(selector);
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>'"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[ch]));
@@ -32,7 +32,6 @@ function renderCoverage() {
   $("#benchmark-coverage").querySelectorAll("button").forEach(button => button.addEventListener("click", () => {
     state.view = button.dataset.view;
     state.source = "all";
-    state.track = "auto";
     $("#view-select").value = state.view;
     render();
     $("#leaderboard").scrollIntoView({ behavior: "smooth" });
@@ -48,20 +47,6 @@ function renderSources() {
       <p>${source.records} 条展示记录${source.raw_records ? `（${source.raw_records} 条原始提交）` : ""} · ${source.tracks.length} 个 track<br>${source.source_type === "paper-reported" ? "本地核验" : "同步"}：${escapeHtml(formatDate(source.fetched_at))}</p>
       <a href="${escapeHtml(source.official_url)}" target="_blank" rel="noreferrer">${source.source_type === "paper-reported" ? "查看 arXiv" : "查看官方来源"} ↗</a>
     </article>`).join("");
-}
-
-function renderTrackFilter() {
-  const wrap = $("#track-filter");
-  if (state.view === "meta") { wrap.innerHTML = ""; return; }
-  const relevant = state.data.records.filter(r => r.benchmark === state.view && (state.evidence === "all" || r.evidence_type === state.evidence) && (state.source === "all" || r.source_id === state.source));
-  const tracks = [...new Map(relevant.map(r => [r.track, {id: r.track, label: r.track_label}])).values()];
-  const hasSummary = relevant.some(r => r.is_summary);
-  if (state.track === "auto") state.track = hasSummary ? "summary" : "all";
-  if (state.track === "summary" && !hasSummary) state.track = "all";
-  if (!["all", "summary"].includes(state.track) && !tracks.some(item => item.id === state.track)) state.track = hasSummary ? "summary" : "all";
-  const special = [["all", "全部 tracks"], ...(hasSummary ? [["summary", "只看综合 / Average"]] : [])];
-  wrap.innerHTML = [...special.map(([id, label]) => ({id, label})), ...tracks].map(item => `<button data-track="${escapeHtml(item.id)}" class="${state.track === item.id ? "active" : ""}">${escapeHtml(item.label)}</button>`).join("");
-  wrap.querySelectorAll("button").forEach(button => button.addEventListener("click", () => { state.track = button.dataset.track; render(); }));
 }
 
 function renderSourceFilter() {
@@ -95,20 +80,81 @@ function metaRows() {
   });
 }
 
-function recordRows() {
-  return state.data.records.filter(item => {
-    const trackOk = state.track === "all" || (state.track === "summary" ? item.is_summary : item.track === state.track);
+const TRACK_SPECS = {
+  calvin: [
+    ["train_d_test_d", "Train D → D"],
+    ["train_abcd_test_d", "Train ABCD → D"],
+    ["train_abc_test_d", "Train ABC → D"],
+  ],
+  libero: [
+    ["spatial", "Spatial"],
+    ["object", "Object"],
+    ["goal", "Goal"],
+    ["long", "Long"],
+    ["average", "Average"],
+  ],
+  simpler: [
+    ["google_visual_pick_coke_can", "Visual · Pick Coke"],
+    ["google_visual_move_near", "Visual · Move Near"],
+    ["google_visual_drawer", "Visual · Drawer"],
+    ["google_visual_open_top_drawer", "Visual · Apple"],
+    ["google_variant_pick_coke_can", "Variant · Pick Coke"],
+    ["google_variant_move_near", "Variant · Move Near"],
+    ["google_variant_drawer", "Variant · Drawer"],
+    ["google_variant_open_top_drawer", "Variant · Apple"],
+    ["widowx_carrot_success", "WidowX · Carrot"],
+    ["widowx_eggplant_success", "WidowX · Eggplant"],
+    ["widowx_spoon_success", "WidowX · Spoon"],
+    ["widowx_stack_success", "WidowX · Stack"],
+  ],
+  robotwin2: [
+    ["easy", "Easy"],
+    ["hard", "Hard"],
+    ["clean", "Clean"],
+    ["randomized", "Randomized"],
+    ["average", "Average"],
+  ],
+  worldarena: [
+    ["perception", "Perception"],
+    ["data_engine", "Data Engine"],
+    ["policy_evaluator", "Policy Evaluator"],
+  ],
+};
+
+function wideTrackKey(benchmark, record) {
+  const id = String(record.track).toLowerCase();
+  const label = String(record.track_label || "").toLowerCase();
+  if (benchmark === "libero") {
+    for (const key of ["spatial", "object", "goal", "long", "average"]) if (label.includes(key)) return key;
+  }
+  if (benchmark === "robotwin2") {
+    for (const key of ["randomized", "average", "clean", "easy", "hard"]) if (id.includes(key) || label.includes(key)) return key;
+  }
+  return id;
+}
+
+function wideRows(benchmark) {
+  const groups = new Map();
+  state.data.records.filter(item => {
     const categoryOk = state.category === "all" || item.category === state.category;
     const evidenceOk = state.evidence === "all" || item.evidence_type === state.evidence;
     const sourceOk = state.source === "all" || item.source_id === state.source;
-    return item.benchmark === state.view && trackOk && categoryOk && evidenceOk && sourceOk && item.model.toLowerCase().includes(state.search);
-  }).sort((a, b) => {
+    return item.benchmark === benchmark && categoryOk && evidenceOk && sourceOk && item.model.toLowerCase().includes(state.search);
+  }).forEach(item => {
+    const trackKey = wideTrackKey(benchmark, item);
+    const key = [item.source_id, item.paper?.location || item.protocol || "", item.model].join("::");
+    if (!groups.has(key)) groups.set(key, {base: item, tracks: {}});
+    groups.get(key).tracks[trackKey] = item;
+  });
+  return [...groups.values()].sort((a, b) => {
     const evidenceOrder = {"official-live": 0, "paper-reported": 1};
-    return (evidenceOrder[a.evidence_type] ?? 9) - (evidenceOrder[b.evidence_type] ?? 9)
-      || Number(b.year || 0) - Number(a.year || 0)
-      || String(b.source_id).localeCompare(String(a.source_id), "zh-CN")
-      || String(a.ranking_scope).localeCompare(String(b.ranking_scope), "zh-CN")
-      || a.rank - b.rank;
+    const scoreA = a.tracks.average?.score_100 ?? Object.values(a.tracks).reduce((sum, item) => sum + item.score_100, 0) / Object.keys(a.tracks).length;
+    const scoreB = b.tracks.average?.score_100 ?? Object.values(b.tracks).reduce((sum, item) => sum + item.score_100, 0) / Object.keys(b.tracks).length;
+    return (evidenceOrder[a.base.evidence_type] ?? 9) - (evidenceOrder[b.base.evidence_type] ?? 9)
+      || Number(b.base.year || 0) - Number(a.base.year || 0)
+      || String(b.base.source_id).localeCompare(String(a.base.source_id), "zh-CN")
+      || scoreB - scoreA
+      || String(a.base.model).localeCompare(String(b.base.model), "zh-CN");
   });
 }
 
@@ -128,36 +174,43 @@ function renderMeta() {
   $("#empty-state").hidden = rows.length > 0;
 }
 
-function renderRecords() {
-  const rows = recordRows();
-  $("#table-head").innerHTML = `<tr><th>层内排名</th><th>模型</th><th>年份</th><th>类型</th><th>证据层</th><th>Track</th><th>原始主指标</th><th>统一指标分</th><th>Embodied PT</th><th>协议 / 表格</th><th>来源</th></tr>`;
-  $("#table-body").innerHTML = rows.map(item => `<tr>
-    <td class="rank">${item.rank}</td>
-    <td class="model-name">${escapeHtml(item.canonical_model || item.model)}${item.is_proposed_method ? ` <span class="proposed">本文</span>` : ""}</td>
-    <td>${escapeHtml(item.year || "live")}</td>
-    <td><span class="badge ${escapeHtml(item.category)}">${escapeHtml(item.category)}</span></td>
-    <td><span class="evidence-badge ${escapeHtml(item.evidence_type)}">${escapeHtml(evidenceLabel(item.evidence_type))}</span></td>
-    <td>${escapeHtml(item.track_label)}</td>
-    <td class="score">${fmt(item.primary_value)} ${escapeHtml(item.primary_unit)}</td>
-    <td class="score score-unified" title="${escapeHtml(item.score_formula)}">${fmt(item.score_100)}</td>
-    <td>${item.embodied_pretraining === true ? "✓" : item.embodied_pretraining === false ? "否" : "—"}</td>
-    <td class="protocol-cell">${escapeHtml(item.paper?.location || item.protocol || "官方在线协议")}${item.protocol ? `<small>${escapeHtml(item.protocol)}</small>` : ""}</td>
-    <td><a class="source-link" href="${escapeHtml(item.official_url)}" target="_blank" rel="noreferrer">${item.evidence_type === "paper-reported" ? `${escapeHtml(item.paper.source_name)} · arXiv ${escapeHtml(item.paper.arxiv_id)}` : "官方"} ↗</a></td>
-  </tr>`).join("");
-  $("#table-note").textContent = `当前显示 ${rows.length} 条记录。统一指标分按原始指标自然量程映射到 0–100；层内排名仍只在相同来源、协议和 track 内计算。`;
+function renderBenchmarkRecords() {
+  const benchmark = state.view;
+  const rows = wideRows(benchmark);
+  const sourceMap = new Map(state.data.sources.map(source => [source.id, source]));
+  const specs = TRACK_SPECS[benchmark] || [];
+  const trackCell = (group, trackKey) => {
+    const item = group.tracks[trackKey];
+    return item ? `<td class="score track-score" title="${escapeHtml(`${item.score_formula}；统一指标分 ${fmt(item.score_100)}`)}">${fmt(item.primary_value)}</td>` : `<td class="missing">—</td>`;
+  };
+  $("#table-head").innerHTML = `<tr><th>模型</th><th>年份</th><th>类型</th><th>来源 / 指标</th>${specs.map(([, label]) => `<th class="track-heading">${escapeHtml(label)}</th>`).join("")}</tr>`;
+  $("#table-body").innerHTML = rows.map(group => {
+    const item = group.base;
+    const source = sourceMap.get(item.source_id);
+    const sourceName = item.paper?.source_name || source?.name || item.source_id;
+    const sourceDetail = `${evidenceLabel(item.evidence_type)} · ${item.primary_metric} · ${item.primary_unit}`;
+    return `<tr>
+      <td class="model-name">${escapeHtml(item.canonical_model || item.model)}${item.is_proposed_method ? ` <span class="proposed">本文</span>` : ""}</td>
+      <td>${escapeHtml(item.year || "live")}</td>
+      <td><span class="badge ${escapeHtml(item.category)}">${escapeHtml(item.category)}</span></td>
+      <td class="snapshot-cell"><a class="source-link" href="${escapeHtml(item.official_url)}" target="_blank" rel="noreferrer">${escapeHtml(sourceName)}</a><small>${escapeHtml(sourceDetail)}</small></td>
+      ${specs.map(([trackKey]) => trackCell(group, trackKey)).join("")}
+    </tr>`;
+  }).join("");
+  const benchmarkName = state.data.benchmarks.find(item => item.id === benchmark)?.name || benchmark;
+  $("#table-note").textContent = `当前显示 ${rows.length} 个“模型 × 来源快照”。${benchmarkName} 的全部 track 横向并列；数值保持来源原始单位，不跨不同来源或协议重算名次。`;
   $("#empty-state").hidden = rows.length > 0;
 }
 
 function render() {
   $("#evidence-select").disabled = state.view === "meta";
   renderSourceFilter();
-  renderTrackFilter();
-  if (state.view === "meta") renderMeta(); else renderRecords();
+  if (state.view === "meta") renderMeta(); else renderBenchmarkRecords();
 }
 
-$("#view-select").addEventListener("change", event => { state.view = event.target.value; state.source = "all"; state.track = "auto"; render(); });
-$("#evidence-select").addEventListener("change", event => { state.evidence = event.target.value; state.source = "all"; state.track = "auto"; render(); });
-$("#source-select").addEventListener("change", event => { state.source = event.target.value; state.track = "auto"; render(); });
+$("#view-select").addEventListener("change", event => { state.view = event.target.value; state.source = "all"; render(); });
+$("#evidence-select").addEventListener("change", event => { state.evidence = event.target.value; state.source = "all"; render(); });
+$("#source-select").addEventListener("change", event => { state.source = event.target.value; render(); });
 $("#category-select").addEventListener("change", event => { state.category = event.target.value; render(); });
 $("#search-input").addEventListener("input", event => { state.search = event.target.value.trim().toLowerCase(); render(); });
 

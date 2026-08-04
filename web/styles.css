@@ -112,12 +112,8 @@ label { display: grid; gap: 7px; color: var(--muted); font-size: 10px; font-weig
 select, input { min-height: 42px; border: 1px solid var(--line); background: var(--panel); padding: 0 13px; color: var(--ink); font: inherit; font-size: 13px; }
 input { min-width: 210px; }
 
-.track-filter { display: flex; gap: 8px; flex-wrap: wrap; min-height: 38px; margin: 0 0 16px; }
-.track-filter button { border: 1px solid var(--line); background: transparent; padding: 9px 13px; cursor: pointer; font-weight: 700; color: var(--muted); }
-.track-filter button.active { background: var(--blue); border-color: var(--blue); color: white; }
-
 .table-shell { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); }
-table { width: 100%; border-collapse: collapse; min-width: 1320px; }
+table { width: 100%; border-collapse: collapse; min-width: 1040px; }
 th { text-align: left; background: var(--ink); color: #f3f1e9; padding: 17px 18px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 td { padding: 17px 18px; border-bottom: 1px solid var(--line); font-size: 14px; }
 tbody tr { transition: background .15s ease; }
@@ -131,11 +127,14 @@ tbody tr:hover { background: #f0f3df; }
 .badge.Policy { background: #f5eaff; color: #6f2ca1; border-color: #d8b7ef; }
 .proposed { display: inline-flex; margin-left: 5px; padding: 3px 6px; border-radius: 999px; background: var(--acid); color: var(--ink); font-size: 9px; font-weight: 900; vertical-align: middle; }
 .score-unified { color: var(--blue); }
+.track-score { color: var(--blue); text-align: center; }
+.missing { color: #aaa; text-align: center; }
+.snapshot-cell { min-width: 190px; line-height: 1.4; }
+.snapshot-cell small { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; }
+.track-heading { min-width: 112px; text-align: center; white-space: normal; line-height: 1.35; }
 .evidence-badge { display: inline-flex; padding: 5px 8px; border-radius: 999px; font-size: 9px; font-weight: 850; white-space: nowrap; }
 .evidence-badge.official-live { color: #126735; background: #dcf7e7; }
 .evidence-badge.paper-reported { color: #6c3d00; background: #ffebc7; }
-.protocol-cell { min-width: 240px; max-width: 360px; line-height: 1.45; }
-.protocol-cell small { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; }
 .confidence-low { color: #a15f15; }
 .confidence-medium { color: #536300; }
 .confidence-high { color: #13713b; }
