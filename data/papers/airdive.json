@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "arxiv-2612.47757v1",
+    "type": "paper-reported",
+    "name": "AirDive · calibrated RGB-D",
+    "category": "Policy",
+    "arxiv_id": "2612.47757",
+    "version": "v1",
+    "year": 2026,
+    "title": "AirDive: Selective Corrections for Frozen Robot Policies",
+    "url": "https://arxiv.org/abs/2612.47757v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.47757v1",
+    "pdf_sha256": "F9112E806AD3CA7228FB7A124DB1751947ACE802016355A5A73F2451476DAEA7",
+    "extracted_at": "2027-01-01",
+    "extraction_status": "visually-verified",
+    "notes": "Checked Table 75 against the Base column of Table 74 on PDF page 57. The Joint controller solved 496, 496, 475 and 438 of 500 starts per suite. The four-suite mean is 95.25% (1,905/2,000)."
+  },
+  "result_groups": [
+    {
+      "benchmark": "libero",
+      "benchmark_name": "LIBERO",
+      "location": "Table 75, AirDive row and Table 74, Base column, PDF page 57",
+      "protocol": "Spatial, Object, Goal and Long each cover 10 tasks with 50 starts per task. AirDive Joint combines scripted skills and a frozen text ranker with calibrated simulator RGB-D. The program consulted the ranking on 53 starts.",
+      "metric": "Success rate",
+      "unit": "%",
+      "comparability_note": "The skills were developed with AI coding assistance and benchmark examples. The policy uses simulator depth and camera calibration. Sensor access and development conditions differ from RGB-only policies. Counts and outcomes are in the joint_success column of https://github.com/modaxiansheng/AirDive/blob/93a88a60a223427cefc5856d16dcbde6f47718af/results/base-paired.csv",
+      "tracks": [
+        {"id": "airdive_spatial", "label": "AirDive Table 75 · Spatial"},
+        {"id": "airdive_object", "label": "AirDive Table 75 · Object"},
+        {"id": "airdive_goal", "label": "AirDive Table 75 · Goal"},
+        {"id": "airdive_long", "label": "AirDive Table 75 · Long"},
+        {"id": "airdive_average", "label": "AirDive Table 75 · Average", "summary": true}
+      ],
+      "rows": [
+        {"model": "AirDive Joint (scripted RGB-D)", "category": "Policy", "values": [99.2, 99.2, 95, 87.6, 95.25], "is_proposed_method": true}
+      ]
+    }
+  ]
+}
