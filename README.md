@@ -22,6 +22,7 @@
 - `data/papers/simpler.json`：arXiv:2405.05941v1，Tables IV/V
 - `data/papers/robotwin.json`：arXiv:2506.18088v2，Table 10
 - `data/papers/openvla_oft.json`：arXiv:2502.19645v2，Table I；包含 OpenVLA、π0、π0 + FAST、OpenVLA-OFT 等
+- `data/papers/airdive.json` 收录 [AirDive v1](https://arxiv.org/pdf/2612.47757v1#page=57) 表 75 的 LIBERO 四套成功率，按表 74 的 Base 列核对。Joint 使用标定 RGB-D 和预编写技能，归入 Policy。
 - `data/papers/fast_wam.json`：arXiv:2603.16666v2，Tables 1/2；包含 π0/π0.5、LingBot-VA、Motus、Fast-WAM 等
 - `data/papers/vla_thinker.json`：arXiv:2603.14523v1，Table 2；包含 OpenVLA、π0-FAST、SmolVLA、GR00T N1、VLA-Thinker 等现代 VLA 快照
 - `data/papers/lingbot_va.json`：arXiv:2601.21998v2，LIBERO Table 2 与 RoboTwin Table 1

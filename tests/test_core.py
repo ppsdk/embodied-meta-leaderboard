@@ -34,7 +34,7 @@ class CoreTests(unittest.TestCase):
 
     def test_local_paper_manifests(self):
         records, sources = module.load_paper_sources()
-        self.assertEqual(len(sources), 21)
+        self.assertEqual(len(sources), 22)
         self.assertGreaterEqual(len(records), 980)
         self.assertEqual({record["benchmark"] for record in records}, {"calvin", "libero", "simpler", "rmbench", "robotwin2", "pi07_xembodiment"})
         self.assertTrue(all(record["evidence_type"] == "paper-reported" for record in records))
@@ -51,6 +51,14 @@ class CoreTests(unittest.TestCase):
             self.assertIn(model, models)
         self.assertTrue(any(record["model"] == "HiMem-WAM" and record["benchmark"] == "rmbench" for record in records))
         self.assertTrue(any(record["model"] == "ChainVLA" and record.get("exclude_from_ranking") for record in records))
+
+    def test_airdive_libero_base(self):
+        records, _ = module.load_paper_sources()
+        rows = [r for r in records if r["source_id"] == "arxiv-2612.47757v1"]
+        self.assertEqual(len(rows), 5)
+        self.assertTrue(all(r["benchmark"] == "libero" and r["category"] == "Policy" for r in rows))
+        self.assertEqual([r["primary_value"] for r in rows], [99.2, 99.2, 95.0, 87.6, 95.25])
+        self.assertEqual([r["track"] for r in rows if r["is_summary"]], ["airdive_average"])
 
     def test_robomme_parser_and_suite_aggregation(self):
         html = '''<script>var RESULTS = {
